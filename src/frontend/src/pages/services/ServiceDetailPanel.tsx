@@ -5,10 +5,11 @@ import {
 } from '../../services/controlPlaneService';
 import { IconClose, IconRefresh } from './icons';
 import { STATE_DOT, STATE_LABEL } from './format';
+import { AvailSection, EventsSection } from './ServiceOpsSections';
 
 const LOG_LINES = 200;
 
-/** Right drawer: health raw, per-label launchctl state, containers, jobs, tunnel, log tail. */
+/** Right drawer: availability timeline, recent events, health raw, per-label launchctl state, containers, jobs, tunnel, log tail. */
 export default function ServiceDetailPanel({ service, refreshKey, busy, onClose, onRunJob, onReissue }: {
   service: ServiceSummary;
   refreshKey: number;   // bumps on each 10s poll
@@ -79,6 +80,9 @@ export default function ServiceDetailPanel({ service, refreshKey, busy, onClose,
       </div>
 
       <div className="svc-panel-body">
+        <AvailSection name={service.name} refreshKey={refreshKey} />
+        <EventsSection name={service.name} refreshKey={refreshKey} />
+
         {detailError && !detail && <p className="ui-error" role="alert">{detailError}</p>}
         {!detail && !detailError && (
           <div className="svc-section">

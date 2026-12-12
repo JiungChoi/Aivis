@@ -217,3 +217,36 @@ UI 가 2단계(결과 설명 → 이름 입력)를 강제하고, 백엔드는 �
 
 ### 남은 것 (D3 이후)
 가용성 jsonl 영속화·`ServiceWatchService` 알림, 기존 화면 전체 토큰 전환(`base.css`·`fonts.css` 포함), OMS stop 시 watchdog 동반 정지 실측.
+
+## D4 구현 메모 (2026-12-12) — Aivis-Agentd v0.2.0 연결
+
+agentd v0.2.0(D3)의 가용성 시계열·이벤트·알림 outbox 를 메인 프록시와 서비스 탭에 연결했다.
+`/api/services/events` 는 서비스 이름 `events` 와 충돌하므로 서비스 횡단 API 는 별도 접두어 **`/api/ops/**`** 로 뒀다(세션 필터 공유).
+
+### 엔드포인트 (메인 백엔드, D2 표에 추가)
+
+| 메서드 | 경로 | 인증 | agentd | 비고 |
+|---|---|---|---|---|
+| GET | `/api/services/:name/avail?range=24h\|7d` | 세션 | `GET /v1/services/:name/avail?range=` | `range` 생략 시 `24h`, 그 외 값 400 `bad_range`. `range` 외 쿼리는 버림 |
+| GET | `/api/ops/events?limit=&service=` | 세션 | `GET /v1/events` | `limit` 1~500 절단(0·음수·비숫자 400), `service` 세그먼트 규칙 위반 400 `bad_param` |
+| GET | `/api/ops/notify/outbox` | 세션 | `GET /v1/notify/outbox` | agentd `notify_disabled`(503) 등은 패스스루 |
+| POST | `/api/ops/notify/ack` `{ids:[...]}` | 세션 | `POST /v1/notify/ack` | 본문 64KB 초과 413 `body_too_large`. `ids` 1~500개·세그먼트 규칙 검증 후 `{"ids":[...]}` 로 **재직렬화**해 전달(원문 미전달), 위반 400 `bad_ids` |
+
+- `/api/ops` 의 그 외 형태(`GET notify/ack`, `POST events` 등) 404 `not_allowed`, GET/POST 외 405 — agentd 로 가지 않는다.
+- `/v1/services` 의 `reason`·`issues[]`·`avail7d` 는 기존 목록 프록시로 그대로 전달.
+- 코드: `ServicesProxyRules.Resolve(…, range)`·`ResolveOps`·`ParseAckIds`. 테스트: `OpsProxyRulesTests.cs`·`OpsProxyHttpTests.cs` 추가 → xUnit **90**(기존 48).
+
+### 프런트 (서비스 탭)
+
+- 카드: `issues[]` 경고 배지(`backup_stale` 백업 지연 · `tunnel_url_missing` 터널 주소 없음 · `high_restarts` 재시작 잦음, 미지 코드는 원문),
+  상태가 up 이 아니면 `reason` 한 줄, 24h/7d 가용성 미니 바(`--chart-grid` 트랙 · `--chart-seq-3` 채움 · 99% 미만 `--chart-cat-2`).
+  백업 지연 판정은 `issues` 우선, 구 agentd 면 기존 48h 클라이언트 판정으로 폴백.
+- 상세 패널 상단: 가용성 스파크라인(SVG 칸 막대, 24시간/7일 칩 토글, 약 1분마다 재조회) · 최근 이벤트 20건(전이·알림 생성·억제).
+- 카드 그리드 아래 "알림 대기함": outbox 목록, 항목별 '확인'·'모두 확인' = ack(오케스트레이터 카톡 릴레이 대상에서 빠짐).
+- 404/401 은 오류 대신 "백엔드 재배포 필요" 안내 한 줄로 흡수(`needsRedeploy`·`describeOpsError`) — 현재 운영 backend 가 D2 미배포라 이 상태로 보인다.
+- 파일: `services/AvailBar.tsx`·`ServiceOpsSections.tsx`·`NotifyOutboxPanel.tsx` 신규, `ServiceCard`·`ServiceDetailPanel`·`ServicesPage`·`format.ts`·`services.css`·`controlPlaneService.ts` 수정.
+  토큰만 사용(`npm run lint:tokens` 0건), 신규 의존성 없음.
+
+### 남은 것
+- 운영 반영은 backend 이미지 재빌드(D2+D4) 후. 그 전까지 서비스 탭은 기존 "백엔드 재배포" 안내 화면.
+- 알림 ack 는 확인 단계 없이 즉시 실행(되돌릴 수 없음 — 카톡 전달 전 수동 확인 시 유실 가능). 필요 시 확인 시트 추가.

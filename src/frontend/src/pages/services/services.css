@@ -88,3 +88,35 @@
   .svc-kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-2); }
   .svc-panel { top: auto; left: 0; right: 0; bottom: 0; width: 100%; max-height: 88vh; border-radius: var(--r-lg) var(--r-lg) 0 0; }
 }
+
+/* D4: issues, availability meters/sparkline, events, notify outbox. Chart colors: chart-* tokens only. */
+.svc-issues { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); margin-top: calc(var(--sp-2) * -1); }
+.svc-reason { font-size: var(--fs-meta); line-height: var(--lh-meta); color: var(--warn); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.svc-avail { display: grid; gap: var(--sp-1); }
+.svc-avail-row { display: grid; grid-template-columns: 2.5em minmax(0, 1fr) 3.5em; align-items: center; gap: var(--sp-2); font-size: var(--fs-meta); line-height: var(--lh-meta); }
+.svc-avail-label { color: var(--text-3); }
+.svc-avail-value { color: var(--text-1); text-align: right; font-variant-numeric: tabular-nums; }
+.svc-avail-track { position: relative; height: 6px; border-radius: var(--r-full); background: var(--chart-grid); overflow: hidden; }
+.svc-avail-fill { position: absolute; inset: 0 auto 0 0; border-radius: var(--r-full); background: var(--chart-seq-3); transition: width var(--dur-3) var(--ease); }
+.svc-avail-fill.is-dip { background: var(--chart-cat-2); }
+
+.svc-spark { margin: 0; display: grid; gap: var(--sp-1); }
+.svc-spark svg { display: block; width: 100%; height: 48px; border-bottom: 1px solid var(--chart-axis); }
+.svc-spark-ok { fill: var(--chart-seq-3); }
+.svc-spark-dip { fill: var(--chart-cat-2); }
+.svc-spark-empty { fill: var(--chart-grid); }
+.svc-spark-axis { display: flex; justify-content: space-between; font-size: var(--fs-caption); color: var(--text-3); font-variant-numeric: tabular-nums; }
+
+.svc-events { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--sp-1); max-height: 240px; overflow-y: auto; }
+.svc-event { display: flex; align-items: center; gap: var(--sp-2); font-size: var(--fs-body-sm); line-height: var(--lh-body-sm); }
+.svc-event-text { flex: 1; min-width: 0; color: var(--text-1); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.svc-event-time { flex: none; font-size: var(--fs-meta); line-height: var(--lh-meta); color: var(--text-3); font-variant-numeric: tabular-nums; }
+
+.svc-outbox { display: grid; gap: var(--sp-3); }
+.svc-outbox .ui-section-title { margin: 0; }
+.svc-outbox-list { list-style: none; margin: 0; padding: 0; display: grid; }
+.svc-outbox-item { display: flex; align-items: flex-start; gap: var(--sp-3); padding: var(--sp-3) 0; border-top: 1px solid var(--border-1); }
+.svc-outbox-item:first-child { border-top: 0; padding-top: 0; }
+.svc-outbox-text { flex: 1; min-width: 0; display: grid; gap: var(--sp-1); }
+.svc-outbox-subject { font-size: var(--fs-body); line-height: var(--lh-body-sm); font-weight: 500; color: var(--text-1); }
+.svc-outbox-body { font-size: var(--fs-body-sm); line-height: var(--lh-body-sm); color: var(--text-2); white-space: pre-wrap; word-break: break-word; }
