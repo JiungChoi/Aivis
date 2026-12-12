@@ -30,7 +30,8 @@ services:
       dockerfile: Dockerfile
     container_name: aivis-backend
     ports:
-      - "5050:5050"
+      # 호스트 노출 주소. 기본 0.0.0.0(현행). 권고: src/.env 에 PUBLISH_ADDRESS=127.0.0.1
+      - "${PUBLISH_ADDRESS:-0.0.0.0}:5050:5050"
     environment:
       DATABASE__CONNECTIONSTRING: "Host=postgres;Port=5432;Database=aivis;Username=aivis;Password=aivis1234"
       OLLAMA__BASEURL: "http://host.docker.internal:11434"
@@ -39,12 +40,16 @@ services:
       WHISPER__LANGUAGE: "ko"
       TTS__VOICE: "ko-KR-SunHiNeural"
       APP__PORT: "5050"
+      # 컨테이너 안에서는 0.0.0.0 이어야 포트 매핑이 닿는다(네이티브 실행 기본은 127.0.0.1)
+      BIND_ADDRESS: "0.0.0.0"
       ASPNETCORE_URLS: "http://+:5050"
       OBSIDIAN__VAULTPATH: "/vault"
       OBSIDIAN__ENABLED: "true"
       # 관제 호스트 데몬 aivis-agentd(Aivis-Agentd, launchd 127.0.0.1:8150) 프록시용
       AGENT__BASEURL: "http://host.docker.internal:8150"
       AGENT__TOKEN: "${AGENT_TOKEN:-}"
+      # /api/auth/login 비밀번호(관제 /api/services/** 세션). 비면 로그인 불가(503)
+      APP_PASSWORD: "${APP_PASSWORD:-}"
     extra_hosts:
       - "host.docker.internal:host-gateway"
     volumes:
@@ -60,7 +65,7 @@ services:
       dockerfile: Dockerfile.dev
     container_name: aivis-frontend
     ports:
-      - "5173:5173"
+      - "${PUBLISH_ADDRESS:-0.0.0.0}:5173:5173"
     volumes:
       - ./frontend/src:/app/src
       - ./frontend/index.html:/app/index.html

@@ -175,6 +175,19 @@ select.ui-field { cursor: pointer; appearance: none;
 /* ── Skeleton ── */
 .ui-skeleton { background: rgba(255,255,255,0.05); border-radius: var(--r-sm); animation: skeleton-pulse 1.6s var(--ease) infinite; }
 
+/* Compat with @aivis/ui-tokens components.css (min-height tap target): keep legacy 32px small
+   buttons on mouse/trackpad; touch devices still get the 44px target. */
+@media (pointer: fine) {
+  .ui-btn-sm { min-height: 32px; }
+}
+
+/* Keyframes used by @aivis/ui-tokens components (base.css is not imported yet). */
+@keyframes ui-skeleton-pulse { 0%, 100% { opacity: 0.5; } 50% { opacity: 0.85; } }
+@keyframes ui-live-dot { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+@keyframes ui-overlay-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes ui-sheet-in { from { transform: translateY(100%); } to { transform: translateY(0); } }
+@keyframes ui-fade-in { from { opacity: 0; } to { opacity: 1; } }
+
 /* Respect reduced-motion. */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {

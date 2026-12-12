@@ -7,6 +7,7 @@ import AnalyticsPage from './pages/AnalyticsPage';
 import SettingsPage from './pages/SettingsPage';
 import TodoPage from './pages/TodoPage';
 import NotesPage from './pages/NotesPage';
+import ServicesPage from './pages/ServicesPage';
 import CharacterLayer from './components/characters/CharacterLayer';
 import GlobalChatPanel from './components/layout/GlobalChatPanel';
 import CommandPalette from './components/layout/CommandPalette';
@@ -23,6 +24,7 @@ const PAGES: Record<PageKey, ComponentType> = {
   analytics: AnalyticsPage,
   todo: TodoPage,
   notes: NotesPage,
+  services: ServicesPage,
   settings: SettingsPage,
 };
 
