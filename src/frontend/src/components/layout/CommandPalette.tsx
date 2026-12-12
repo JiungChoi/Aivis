@@ -29,6 +29,7 @@ const PAGE_TARGETS: Array<{ key: PageKey; label: string; description: string }> 
   { key: 'notes', label: '노트', description: '노트 작성 및 검색' },
   { key: 'todo', label: '할 일', description: '할 일 목록 관리' },
   { key: 'analytics', label: '지식연결', description: '지식 네트워크 그래프' },
+  { key: 'services', label: '서비스', description: '하위 앱 상태·켜기/끄기 관제' },
   { key: 'settings', label: '설정', description: '프로필 및 환경 설정' },
 ];
 

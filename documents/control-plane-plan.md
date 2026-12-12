@@ -155,3 +155,65 @@ Develop-Manager 끄기 = 자율 루프 정지(카드에 명시) · 매니페스�
 
 ## 7. 검증 기준
 1. 카드 9개가 실측과 일치. 2. tutor 왕복 후 `public-url.txt` 불변·메일 0. 3. 미로그인 401, confirmToken 없이 403. 4. 에이전트 중단 10초 내 표시·자동 회복. 5. 토큰 외 hex 0·이모지 0·4상태 스크린샷.
+
+## D2 구현 메모 (2026-12-12)
+
+설계 §3-3 의 `confirmToken`(POST …/confirm → 60초 1회용 토큰)은 지시에 따라 **`X-Confirm: <name>` 헤더**로 단순화했다.
+UI 가 2단계(결과 설명 → 이름 입력)를 강제하고, 백엔드는 헤더가 서비스 이름과 정확히 같을 때만 agentd 로 보낸다.
+
+### 엔드포인트 (메인 백엔드)
+
+| 메서드 | 경로 | 인증 | agentd | 비고 |
+|---|---|---|---|---|
+| POST | `/api/auth/login` `{password}` | - | - | 200 쿠키 `aivis_session` · 401 `invalid_password` · 429 `too_many_attempts`(5회/5분) · 503 `auth_not_configured` |
+| POST | `/api/auth/logout` | - | - | 세션 폐기 + 쿠키 삭제 |
+| GET | `/api/auth/me` | - | - | 항상 200 `{ok, authenticated, configured}` |
+| GET | `/api/services` | 세션 | `GET /v1/services` | 성공 응답 10초 캐시(`X-Cache: hit`), POST 동작 후 무효화 |
+| GET | `/api/services/:name` | 세션 | `GET /v1/services/:name` | 상세(health 원문·라벨·컨테이너) |
+| GET | `/api/services/:name/logs/:log?lines=n` | 세션 | `GET …/logs/:log` | `lines` 1~2000 으로 절단 |
+| POST | `/api/services/:name/start` | 세션 | `POST …/start` | |
+| POST | `/api/services/:name/stop\|restart` | 세션 + `X-Confirm` | `POST …/stop\|restart` | 헤더 없음/불일치 403 `confirm_required` |
+| POST | `/api/services/:name/tunnel/reissue` | 세션 + `X-Confirm` | `POST …/tunnel/reissue` | 본문 `{"confirm":name}` 은 백엔드가 생성 |
+| POST | `/api/services/:name/jobs/:label/run` | 세션 | `POST …/jobs/:label/run` | |
+| POST | `/api/services/reload` | 세션 | `POST /v1/reload` | |
+
+- 그 외 형태는 agentd 로 보내지 않는다: 404 `not_allowed`, GET/POST 외 405, 세그먼트 `^[A-Za-z0-9._-]{1,80}$` 위반·점만 있는 세그먼트 400 `bad_param`.
+- 세션 없음 401 `unauthorized`(허용목록 판정보다 먼저). agentd 응답은 상태코드·본문 그대로 패스스루.
+- agentd 연결 실패 503 `{ok:false, reason:'agentd_unreachable'}` · 응답 지연 504 `agentd_timeout` · 토큰 미설정 503 `agent_token_missing`.
+- 코드: `AIVIS.API/Routers/ServicesRouter.cs`(프록시 + `ServicesProxyRules`), `Routers/AuthRouter.cs`, `Auth/SessionAuth.cs`,
+  `AIVIS.Infrastructure/InfraServices/Agent/AgentClient.cs`. 테스트: `src/backend/tests/AIVIS.API.Tests`(xUnit 48, 실 HTTP 호스트 + 가짜 agentd).
+
+### env
+
+| 변수(compose) | `src/.env` | 기본 | 의미 |
+|---|---|---|---|
+| `AGENT__BASEURL` | - | `http://host.docker.internal:8150` | agentd 주소 |
+| `AGENT__TOKEN` | `AGENT_TOKEN` | 빈 값 → 503 | agentd Bearer 토큰 |
+| `APP_PASSWORD` | `APP_PASSWORD` | 빈 값 → 로그인 503 | 관제 로그인 비밀번호 |
+| `BIND_ADDRESS` | - | 네이티브 `127.0.0.1`, compose `0.0.0.0` | Kestrel 바인딩(컨테이너 안은 0.0.0.0 필수) |
+| 포트 매핑 `PUBLISH_ADDRESS` | `PUBLISH_ADDRESS` | `0.0.0.0`(현행 유지) | **권고 `127.0.0.1`**. backend 5050·frontend 5173 동시 적용 |
+
+### 프런트
+
+- `pages/ServicesPage.tsx` + `pages/services/*`(카드·상세 패널·2단계 확인 시트·로그인·아이콘), `services/controlPlaneService.ts`.
+  NavBar `services`(lucide server), CommandPalette 항목 추가. 10초 폴링(탭 숨김 시 중지, 복귀 시 즉시 갱신).
+- `@aivis/ui-tokens` v1.1.1 설치. dev 컨테이너가 `src/` 만 마운트해서 패키지 경로 import 는 재빌드 전 컨테이너를 깨뜨리므로
+  `npm run sync:tokens` 로 `src/styles/ui-tokens/{tokens,components}.css` 에 복사해 `main.tsx` 에서 index.css **앞**에 import
+  (기존 :root·.ui-* 가 이겨 기존 화면 불변, `.ui-btn-sm` min-height 만 index.css 에서 보정). `npm run lint:tokens` = 드리프트 검사 + 새 파일 9개 린트 0건.
+
+### 배포 절차 (오케스트레이터 승인 후)
+
+1. `src/.env` 에 `AGENT_TOKEN`(Aivis-Agentd `.env` 와 동일)·`APP_PASSWORD` 기입. 선택: `PUBLISH_ADDRESS=127.0.0.1`.
+2. `cd src && docker compose up -d --build backend frontend` (frontend 재빌드로 node_modules 에 패키지 설치).
+3. 확인:
+   ```sh
+   curl -s -o /dev/null -w '%{http_code}\n' localhost:5050/api/services          # 401
+   curl -s -c /tmp/cj -H 'content-type: application/json' \
+     -d "{\"password\":\"$APP_PASSWORD\"}" localhost:5050/api/auth/login           # {"ok":true}
+   curl -s -b /tmp/cj localhost:5050/api/services | python3 -m json.tool | head    # agentd 목록
+   curl -s -b /tmp/cj -X POST -o /dev/null -w '%{http_code}\n' localhost:5050/api/services/tutor/stop   # 403 (X-Confirm 없음)
+   ```
+4. 브라우저 :5173 → "서비스" 탭 로그인 → 카드 10개 확인.
+
+### 남은 것 (D3 이후)
+가용성 jsonl 영속화·`ServiceWatchService` 알림, 기존 화면 전체 토큰 전환(`base.css`·`fonts.css` 포함), OMS stop 시 watchdog 동반 정지 실측.

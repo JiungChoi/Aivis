@@ -1,6 +1,6 @@
 import { useState } from 'react';
 
-export type PageKey = 'dashboard' | 'schedule' | 'todo' | 'notes' | 'memory' | 'analytics' | 'settings';
+export type PageKey = 'dashboard' | 'schedule' | 'todo' | 'notes' | 'memory' | 'analytics' | 'services' | 'settings';
 
 function NavItem({
   active, disabled, expanded, label, badge, onClick, children,
@@ -204,6 +204,16 @@ export default function NavBar({ currentPage, onNavigate }: Props) {
           </svg>
         </NavItem>
 
+        <div style={{ height: 1, background: 'var(--border-1)', margin: '5px 4px' }} />
+
+        <NavItem active={currentPage === 'services'} expanded={expanded} label="서비스" onClick={() => onNavigate('services')}>
+          {/* lucide server */}
+          <svg style={{ width: 15, height: 15 }} fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round">
+            <rect x="2" y="2" width="20" height="8" rx="2" />
+            <rect x="2" y="14" width="20" height="8" rx="2" />
+            <path d="M6 6h.01M6 18h.01" />
+          </svg>
+        </NavItem>
       </div>
 
       {/* Bottom: Settings */}

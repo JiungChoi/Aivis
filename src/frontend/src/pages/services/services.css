@@ -1,0 +1,90 @@
+/* Services (control plane) tab + login. Tokens only: @aivis/ui-tokens v1.1.1 (tokens.css + components.css). */
+
+.svc-page { height: 100%; overflow-y: auto; padding: var(--sp-6) var(--sp-6) var(--sp-9); }
+.svc-inner { max-width: 1200px; margin: 0 auto; display: grid; gap: var(--sp-5); }
+
+.svc-header { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--sp-3); flex-wrap: wrap; }
+.svc-title { margin: 0; font-size: var(--fs-title); line-height: var(--lh-title); font-weight: var(--fw-title); letter-spacing: var(--ls-heading); color: var(--text-1); }
+.svc-subtitle { margin: var(--sp-1) 0 0; font-size: var(--fs-body-sm); line-height: var(--lh-body-sm); color: var(--text-3); }
+.svc-header-actions { display: flex; gap: var(--sp-2); }
+
+/* Hero row: main hero + secondary KPIs */
+.svc-hero-row { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: var(--sp-4); }
+.svc-kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-4); }
+.svc-kpis .ui-card { display: grid; align-content: center; }
+.svc-kpi-down .ui-kpi-value { color: var(--danger); }
+.svc-kpi-warn .ui-kpi-value { color: var(--warn); }
+
+/* Card grid 3/2/1 */
+.svc-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-4); }
+.svc-card { display: grid; gap: var(--sp-4); align-content: start; }
+.svc-card.is-selected { border-color: var(--border-3); }
+.svc-card-head { display: flex; align-items: center; gap: var(--sp-2); min-width: 0; }
+.svc-card-name {
+  flex: 1; min-width: 0; padding: 0; border: 0; background: transparent; cursor: pointer; text-align: left;
+  font-size: var(--fs-title-sm); line-height: var(--lh-title-sm); font-weight: 600; color: var(--text-1);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.svc-card-name:hover { color: var(--accent); }
+.svc-meta { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--sp-1) var(--sp-3); margin: 0; font-size: var(--fs-body-sm); line-height: var(--lh-body-sm); }
+.svc-meta dt { color: var(--text-3); }
+.svc-meta dd { margin: 0; color: var(--text-1); font-variant-numeric: tabular-nums; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.svc-meta .is-warn { color: var(--warn); }
+.svc-meta .is-muted { color: var(--text-3); }
+.svc-link { color: var(--accent); }
+.svc-link:hover { color: var(--accent-hover); text-decoration: underline; }
+.svc-actions { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+.svc-actions .svc-spacer { flex: 1; }
+
+/* Detail panel (right drawer) */
+.svc-panel {
+  position: fixed; top: var(--sp-4); right: var(--sp-4); bottom: var(--sp-4); z-index: var(--z-sheet);
+  width: min(420px, calc(100vw - 32px)); display: flex; flex-direction: column;
+  background: var(--bg-3); border: 1px solid var(--border-2); border-radius: var(--r-lg);
+  box-shadow: var(--shadow-modal); animation: ui-overlay-in var(--dur-3) var(--ease);
+}
+.svc-panel-head { display: flex; align-items: center; gap: var(--sp-2); padding: var(--sp-4) var(--sp-5); border-bottom: 1px solid var(--border-1); }
+.svc-panel-title { flex: 1; min-width: 0; margin: 0; font-size: var(--fs-title-sm); line-height: var(--lh-title-sm); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.svc-panel-body { flex: 1; overflow-y: auto; padding: var(--sp-4) var(--sp-5) var(--sp-6); display: grid; gap: var(--sp-5); align-content: start; }
+.svc-section { display: grid; gap: var(--sp-2); }
+.svc-section-head { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-2); }
+.svc-section-head .ui-section-title { margin: 0; }
+.svc-pre {
+  margin: 0; max-height: 220px; overflow: auto; padding: var(--sp-3);
+  background: var(--bg-sunken); border: 1px solid var(--border-1); border-radius: var(--r-sm);
+  font-family: var(--mono); font-size: var(--fs-meta); line-height: var(--lh-body-sm); color: var(--text-2);
+  white-space: pre-wrap; word-break: break-all;
+}
+.svc-pre-logs { max-height: 360px; white-space: pre; word-break: normal; }
+.svc-table-wrap { overflow-x: auto; }
+.svc-table-wrap .ui-table td, .svc-table-wrap .ui-table th { white-space: nowrap; }
+.svc-mono { font-family: var(--mono); font-size: var(--fs-meta); }
+.svc-chips { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+.svc-tunnel { display: grid; gap: var(--sp-2); padding: var(--sp-4); border: 1px solid var(--danger-border); border-radius: var(--r-md); }
+.svc-help { margin: 0; font-size: var(--fs-body-sm); line-height: var(--lh-body-sm); color: var(--text-3); }
+.svc-help strong { color: var(--text-2); font-weight: 500; }
+
+/* Confirm sheet */
+.svc-sheet-body { display: grid; gap: var(--sp-4); }
+.svc-sheet-actions { display: flex; justify-content: flex-end; gap: var(--sp-2); }
+.svc-steps { font-size: var(--fs-meta); line-height: var(--lh-meta); color: var(--text-3); font-variant-numeric: tabular-nums; }
+.svc-code { font-family: var(--mono); color: var(--text-1); background: var(--white-6); padding: 0 var(--sp-1); border-radius: var(--r-sm); }
+
+/* Login */
+.svc-login { min-height: 100%; display: grid; place-items: center; padding: var(--sp-6); }
+.svc-login-card { width: min(380px, 100%); display: grid; gap: var(--sp-5); }
+.svc-login-form { display: grid; gap: var(--sp-4); }
+.svc-login .ui-field { height: 44px; font-size: var(--fs-title-sm); }
+
+.svc-icon { width: 16px; height: 16px; flex: none; }
+
+@media (max-width: 1100px) {
+  .svc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .svc-hero-row { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 720px) {
+  .svc-page { padding: var(--sp-4) var(--sp-4) var(--sp-8); }
+  .svc-grid { grid-template-columns: minmax(0, 1fr); }
+  .svc-kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-2); }
+  .svc-panel { top: auto; left: 0; right: 0; bottom: 0; width: 100%; max-height: 88vh; border-radius: var(--r-lg) var(--r-lg) 0 0; }
+}

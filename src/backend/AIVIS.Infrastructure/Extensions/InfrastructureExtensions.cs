@@ -1,6 +1,7 @@
 using AIVIS.Domain.Services;
 using AIVIS.Domain.Repositories;
 using AIVIS.Infrastructure.Configuration;
+using AIVIS.Infrastructure.Configuration.Agent;
 using AIVIS.Infrastructure.Configuration.LlmModels;
 using AIVIS.Infrastructure.DatabaseAccess;
 using AIVIS.Infrastructure.DatabaseAccess.Repositories;
@@ -8,6 +9,7 @@ using AIVIS.Infrastructure.InfraServices.Claude;
 using AIVIS.Infrastructure.InfraServices.Claude.Handlers;
 using AIVIS.Infrastructure.InfraServices.Claude.Implementations;
 using AIVIS.Infrastructure.InfraServices.Ollama.Implementations;
+using AIVIS.Infrastructure.InfraServices.Agent;
 using AIVIS.Infrastructure.InfraServices.ChromaDb;
 using AIVIS.Infrastructure.InfraServices.ChromaDb.Implementations;
 using AIVIS.Infrastructure.InfraServices.News;
@@ -76,7 +78,19 @@ public static class InfrastructureExtensions
         services.Configure<ObsidianConfig>(configuration.GetSection(ObsidianConfig.Section));
         services.AddSingleton<IObsidianService, ObsidianService>();
         services.AddSingleton<IWorkspaceService, WorkspaceService>();
+        services.AddAgentClient(configuration);
 
+        return services;
+    }
+
+    /// <summary>
+    /// Control-plane proxy client (Aivis-Agentd). Split out so tests can register it without a DB.
+    /// Per-request timeouts are passed by the caller; the HttpClient timeout is only an upper bound.
+    /// </summary>
+    public static IServiceCollection AddAgentClient(this IServiceCollection services, IConfiguration configuration)
+    {
+        services.Configure<AgentConfig>(configuration.GetSection(AgentConfig.Section));
+        services.AddHttpClient<IAgentClient, AgentClient>(client => client.Timeout = TimeSpan.FromSeconds(120));
         return services;
     }
 }
