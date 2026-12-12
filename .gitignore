@@ -28,3 +28,6 @@ Thumbs.db
 .vscode/settings.json
 .idea/
 *.swp
+
+# 메인 compose 변수(AGENT_TOKEN 등)
+src/.env
