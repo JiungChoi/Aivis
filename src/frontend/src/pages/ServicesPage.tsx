@@ -8,6 +8,7 @@ import LoginScreen from './services/LoginScreen';
 import ServiceCard, { PENDING_LABEL } from './services/ServiceCard';
 import ServiceDetailPanel from './services/ServiceDetailPanel';
 import ConfirmSheet, { type ConfirmRequest } from './services/ConfirmSheet';
+import NotifyOutboxPanel from './services/NotifyOutboxPanel';
 import { IconLogout, IconRefresh, IconUnplug } from './services/icons';
 import { averageAvailability, percent, relativeTime } from './services/format';
 import './services/services.css';
@@ -238,6 +239,11 @@ export default function ServicesPage() {
                 />
               ))}
             </div>
+
+            <NotifyOutboxPanel
+              refreshKey={refreshKey}
+              nameOf={(n) => services.find((s) => s.name === n)?.displayName ?? n}
+            />
           </>
         )}
       </div>

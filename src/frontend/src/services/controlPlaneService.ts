@@ -8,11 +8,17 @@ export type ServiceState = 'up' | 'down' | 'degraded' | 'unknown';
 export type ServiceKind = 'launchd' | 'docker' | 'batch' | 'cli' | 'repo' | 'static';
 export type ServiceAction = 'start' | 'stop' | 'restart';
 
+/** agentd v0.2.0 operational issues (README "운영 이슈"). Unknown codes are shown raw. */
+export type ServiceIssue = 'backup_stale' | 'tunnel_url_missing' | 'high_restarts' | (string & {});
+
 export interface ServiceSummary {
   name: string;
   displayName: string;
   kind: ServiceKind;
   state: ServiceState;
+  /** Why the state is not plain up (e.g. backup_stale). Absent on agentd < 0.2. */
+  reason?: string | null;
+  issues?: ServiceIssue[];
   pid: number | null;
   lastExit: string | null;
   version: string | null;
@@ -22,6 +28,7 @@ export interface ServiceSummary {
   lastBackupAt: string | null;
   lastRunAt: string | null;
   avail24h: number | null;
+  avail7d?: number | null;
   checkedAt: string | null;
 }
 
@@ -61,6 +68,52 @@ export interface LogTail {
   log: string;
   source: string;
   lines: string[];
+}
+
+export type AvailRange = '24h' | '7d';
+
+export interface AvailPoint {
+  t: number;
+  ratio: number | null;
+  state: ServiceState;
+  up: number;
+  degraded: number;
+  down: number;
+  unknown: number;
+}
+
+export interface AvailSeries {
+  range: AvailRange;
+  binMs: number;
+  from: number;
+  to: number;
+  ratio: number | null;
+  points: AvailPoint[];
+}
+
+/** Transition {from,to,reason} | notify {type:'notify',kind,id} | notify_suppressed {type,to}. */
+export interface OpsEvent {
+  ts: string;
+  service: string;
+  type?: 'notify' | 'notify_suppressed' | (string & {});
+  from?: string;
+  to?: string;
+  reason?: string | null;
+  kind?: 'alert' | 'recovery';
+  id?: string;
+}
+
+export interface NotifyItem {
+  id: string;
+  ts: string;
+  service: string;
+  kind: 'alert' | 'recovery';
+  from: string;
+  to: string;
+  since: number | string;
+  reason: string | null;
+  subject: string;
+  body: string;
 }
 
 export interface AuthState {
@@ -117,7 +170,32 @@ export const controlPlaneService = {
   reissueTunnel: (name: string, confirmName: string) =>
     post<unknown>(`/api/services/${enc(name)}/tunnel/reissue`, { 'X-Confirm': confirmName }),
   reload: () => post<unknown>('/api/services/reload'),
+
+  // D4 (agentd v0.2.0): availability series, transition events, notify outbox.
+  avail: (name: string, range: AvailRange) => call<AvailSeries>(`/api/services/${enc(name)}/avail?range=${range}`),
+  events: (opts: { limit?: number; service?: string } = {}) => {
+    const q = new URLSearchParams();
+    if (opts.limit) q.set('limit', String(opts.limit));
+    if (opts.service) q.set('service', opts.service);
+    const qs = q.toString();
+    return call<{ items: OpsEvent[]; limit: number }>(`/api/ops/events${qs ? `?${qs}` : ''}`);
+  },
+  outbox: () => call<{ items: NotifyItem[]; count: number }>('/api/ops/notify/outbox'),
+  ack: (ids: string[]) => post<{ acked: number; remaining: number }>('/api/ops/notify/ack', {}, { ids }),
 };
+
+/**
+ * D4 endpoints on a backend/agentd that predates them: 404 (route missing) or 401 (no session API yet)
+ * mean "redeploy needed" rather than a real failure — shown as a quiet hint, not an error.
+ */
+export const needsRedeploy = (e: unknown) =>
+  e instanceof ControlPlaneError && (e.status === 404 || e.status === 401);
+
+export const REDEPLOY_HINT = '백엔드 재배포 필요 — 메인 backend(D4)·Aivis-Agentd v0.2.0 이상에서 표시됩니다.';
+
+export function describeOpsError(e: unknown): string {
+  return needsRedeploy(e) ? REDEPLOY_HINT : describeError(e);
+}
 
 /** Korean message for a reason code. */
 export function describeError(e: unknown): string {
@@ -129,6 +207,9 @@ export function describeError(e: unknown): string {
     case 'unauthorized': return '로그인이 만료되었습니다';
     case 'confirm_required': return '확인 이름이 일치하지 않습니다';
     case 'busy': return '다른 동작이 진행 중입니다';
+    case 'notify_disabled': return '호스트 에이전트에서 알림 기능이 꺼져 있습니다';
+    case 'events_disabled': return '호스트 에이전트에서 이벤트 기록이 꺼져 있습니다';
+    case 'bad_ids': return '확인할 알림 목록이 올바르지 않습니다';
     case 'backend_unreachable': return e.message;
     default: return e.message && e.message !== e.reason ? e.message : `요청 실패 (${e.reason})`;
   }
