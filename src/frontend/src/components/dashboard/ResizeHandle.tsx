@@ -14,10 +14,10 @@ export function ResizeHandle({ onMouseDown }: { onMouseDown: (e: React.MouseEven
         alignItems: 'stretch',
         justifyContent: 'center',
       }}
-      onMouseEnter={() => { if (lineRef.current) lineRef.current.style.background = 'rgba(59,130,246,0.5)'; }}
-      onMouseLeave={() => { if (lineRef.current) lineRef.current.style.background = 'rgba(255,255,255,0.05)'; }}
+      onMouseEnter={() => { if (lineRef.current) lineRef.current.style.background = 'var(--accent-border)'; }}
+      onMouseLeave={() => { if (lineRef.current) lineRef.current.style.background = 'var(--white-5)'; }}
     >
-      <div ref={lineRef} style={{ width: 1, background: 'rgba(255,255,255,0.05)', transition: 'background 0.15s ease' }} />
+      <div ref={lineRef} style={{ width: 1, background: 'var(--white-5)', transition: 'background 0.15s ease' }} />
     </div>
   );
 }

@@ -1,5 +1,11 @@
 import type { ScheduleItem } from '../../services/scheduleService';
 
+// aivis-lint-tokens: allow hex — character illustration palette. Colors are persisted with custom characters in
+// localStorage (aivis_custom_characters) and get alpha suffixes appended (`${accentColor}55`), so they must stay hex.
+
+/** Shared skin tone for every character illustration. */
+export const CHARACTER_SKIN = '#fde8c8';
+
 export interface CharacterDef {
   id: string;
   name: string;
@@ -29,7 +35,7 @@ const PARK_FALLBACKS = [
 const KANG_FALLBACKS = [
   '오늘 하루 잘 가고 있나요? 도움 필요하면 말씀해요!',
   '지금 가장 중요한 일이 뭔지 한번 정리해봐요.',
-  '잠깐 쉬는 타이밍 아닌가요? 🙂',
+  '잠깐 쉬는 타이밍 아닌가요?',
   '이번 주 목표 달성 잘 되고 있나요?',
   '새로운 아이디어 있으면 언제든 대화해요!',
   '할 일 목록 업데이트 해볼까요?',
@@ -132,7 +138,7 @@ export const DEFAULT_CHARACTERS: CharacterDef[] = [
     accentColor: '#60a5fa',
     glowColor: '#3b82f640',
     hairColor: '#1e293b',
-    skinColor: '#fde8c8',
+    skinColor: CHARACTER_SKIN,
     suggestionOffsetMs: 0,
   },
   {
@@ -144,7 +150,7 @@ export const DEFAULT_CHARACTERS: CharacterDef[] = [
     accentColor: '#c084fc',
     glowColor: '#a855f740',
     hairColor: '#8a9ab0',
-    skinColor: '#fde8c8',
+    skinColor: CHARACTER_SKIN,
     suggestionOffsetMs: 90_000,
   },
 ];

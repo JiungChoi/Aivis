@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { AIVIS_CHARACTER, DEFAULT_CHARACTERS, COLOR_PRESETS, type CharacterDef } from '../components/characters/CharacterConfig';
+import { AIVIS_CHARACTER, DEFAULT_CHARACTERS, COLOR_PRESETS, CHARACTER_SKIN, type CharacterDef } from '../components/characters/CharacterConfig';
 
 const STORAGE_KEY = 'aivis_custom_characters';
 const MAX_CUSTOM = 2;
@@ -41,7 +41,7 @@ export function addCustomCharacter(name: string, role: string, gender: 'male' | 
     accentColor: preset.accent,
     glowColor: preset.glow,
     hairColor: preset.hair,
-    skinColor: '#fde8c8',
+    skinColor: CHARACTER_SKIN,
     isCustom: true,
     suggestionOffsetMs: (custom.length + 1) * 60_000,
   };

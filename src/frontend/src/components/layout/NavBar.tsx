@@ -38,7 +38,7 @@ function NavItem({
       } as React.CSSProperties}
       onMouseEnter={e => {
         if (!active && !disabled) {
-          (e.currentTarget as HTMLElement).style.background = 'rgba(255,255,255,0.06)';
+          (e.currentTarget as HTMLElement).style.background = 'var(--white-6)';
           (e.currentTarget as HTMLElement).style.color = 'var(--text-1)';
         }
       }}
@@ -131,7 +131,7 @@ export default function NavBar({ currentPage, onNavigate }: Props) {
           style={{
             width: 22, height: 22, borderRadius: 'var(--r-sm)', flexShrink: 0,
             display: 'flex', alignItems: 'center', justifyContent: 'center',
-            background: 'rgba(255,255,255,0.05)',
+            background: 'var(--white-5)',
             border: '1px solid var(--border-1)',
             color: 'var(--text-3)', cursor: 'pointer',
             opacity: expanded ? 1 : 0,
@@ -157,7 +157,7 @@ export default function NavBar({ currentPage, onNavigate }: Props) {
             style={{
               width: '100%', height: 30, borderRadius: 'var(--r-sm)', marginBottom: 6,
               display: 'flex', alignItems: 'center', justifyContent: 'center',
-              background: 'rgba(255,255,255,0.04)', border: 'none',
+              background: 'var(--white-3)', border: 'none',
               color: 'var(--text-3)', cursor: 'pointer',
             }}
           >

@@ -28,18 +28,19 @@ const CITY_KEY_LS = 'aivis_weather_city';
 
 export interface WeatherData {
   temperature: number;
-  icon: string;
+  condition: string;
   city: string;
 }
 
-function weatherCodeToIcon(code: number): string {
-  if (code === 0) return '☀️';
-  if (code <= 3) return '⛅';
-  if (code <= 48) return '🌫️';
-  if (code <= 67) return '🌧️';
-  if (code <= 77) return '🌨️';
-  if (code <= 82) return '🌦️';
-  return '⛈️';
+// WMO weather code -> short Korean condition label (text instead of emoji, design rule: no emoji icons).
+function weatherCodeToLabel(code: number): string {
+  if (code === 0) return '맑음';
+  if (code <= 3) return '구름';
+  if (code <= 48) return '안개';
+  if (code <= 67) return '비';
+  if (code <= 77) return '눈';
+  if (code <= 82) return '소나기';
+  return '뇌우';
 }
 
 export const weatherService = {
@@ -61,7 +62,7 @@ export const weatherService = {
     const cw = json.current_weather;
     return {
       temperature: Math.round(cw.temperature),
-      icon: weatherCodeToIcon(cw.weathercode),
+      condition: weatherCodeToLabel(cw.weathercode),
       city: city.name,
     };
   },

@@ -234,18 +234,18 @@ export default function TodoPage() {
                 {/* Content */}
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center gap-2 flex-wrap">
-                    <span className={`text-[13px] font-medium ${todo.isCompleted ? 'line-through text-gray-600' : 'text-gray-200'}`}>
+                    <span className={`text-[13px] font-medium ${todo.isCompleted ? 'line-through text-text-3' : 'text-text-1'}`}>
                       {todo.title}
                     </span>
                     <PriorityBadge priority={todo.priority} />
                     {todo.dueDate && (
-                      <span className="text-[9px] text-gray-600">
+                      <span className="text-[9px] text-text-3">
                         {new Date(todo.dueDate).toLocaleDateString('ko-KR', { month: 'short', day: 'numeric' })}
                       </span>
                     )}
                   </div>
                   {todo.description && (
-                    <div className={`text-[11px] mt-0.5 ${todo.isCompleted ? 'text-gray-700' : 'text-gray-500'}`}>
+                    <div className={`text-[11px] mt-0.5 ${todo.isCompleted ? 'text-text-3' : 'text-text-3'}`}>
                       {todo.description}
                     </div>
                   )}
@@ -254,7 +254,7 @@ export default function TodoPage() {
                 {/* Delete */}
                 <button
                   onClick={() => handleDelete(todo.id)}
-                  className="flex-shrink-0 opacity-0 group-hover:opacity-100 text-gray-700 hover:text-red-400 transition-all text-[10px] mt-0.5"
+                  className="flex-shrink-0 opacity-0 group-hover:opacity-100 text-text-3 hover:text-danger transition-all text-[10px] mt-0.5"
                 >
                   <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
@@ -269,8 +269,8 @@ export default function TodoPage() {
         {todos.length > 0 && (
           <div className="mt-6">
             <div className="flex items-center justify-between mb-1.5">
-              <span className="text-gray-600 text-[10px]">진행률</span>
-              <span className="text-gray-500 text-[10px]">{Math.round((doneCount / todos.length) * 100)}%</span>
+              <span className="text-text-3 text-[10px]">진행률</span>
+              <span className="text-text-3 text-[10px]">{Math.round((doneCount / todos.length) * 100)}%</span>
             </div>
             <div className="h-1.5 rounded-full overflow-hidden" style={{ background: 'var(--bg-sunken)' }}>
               <div

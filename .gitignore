@@ -3,6 +3,7 @@ src/frontend/node_modules/
 src/frontend/dist/
 src/frontend/.env
 src/frontend/.env.local
+src/frontend/.shots/
 
 # Backend
 src/backend/**/bin/

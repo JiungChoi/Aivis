@@ -149,24 +149,24 @@ function SpeechBubble({
   return (
     <div style={{
       animation: out ? 'bubble-pop-out 0.25s ease forwards' : 'bubble-pop-in 0.3s ease forwards',
-      background: 'rgba(8, 16, 36, 0.92)',
+      background: 'var(--bg-3)',
       backdropFilter: 'blur(14px)',
       WebkitBackdropFilter: 'blur(14px)',
       border: `1px solid ${accentColor}55`,
-      borderRadius: 12,
+      borderRadius: 'var(--r-lg)',
       padding: '9px 12px',
       maxWidth: 210,
       minWidth: 150,
       position: 'relative',
-      boxShadow: `0 8px 32px rgba(0,0,0,0.6), 0 0 0 1px ${accentColor}18`,
+      boxShadow: `var(--shadow-overlay), 0 0 0 1px ${accentColor}18`,
       pointerEvents: 'auto',
     }}>
       <button onClick={dismiss} style={{
         position: 'absolute', top: 5, right: 8,
-        background: 'none', border: 'none', color: '#4a5568',
+        background: 'none', border: 'none', color: 'var(--text-3)',
         cursor: 'pointer', fontSize: 10, padding: 0,
       }}>✕</button>
-      <p style={{ color: '#e2e8f0', fontSize: 11, lineHeight: 1.6, margin: 0, paddingRight: 14 }}>
+      <p style={{ color: 'var(--text-1)', fontSize: 11, lineHeight: 1.6, margin: 0, paddingRight: 14 }}>
         {displayed}
         {displayed.length < text.length && <span style={{ color: accentColor }}>|</span>}
       </p>
@@ -195,14 +195,14 @@ function IdleBubble({ name, role, stateLabel, accentColor }: {
       pointerEvents: 'none',
     }}>
       <div style={{
-        background: 'rgba(6, 12, 28, 0.88)',
+        background: 'var(--bg-3)',
         backdropFilter: 'blur(14px)',
         WebkitBackdropFilter: 'blur(14px)',
         border: `1px solid ${accentColor}45`,
-        borderRadius: 10,
+        borderRadius: 'var(--r-md)',
         padding: '5px 10px',
         whiteSpace: 'nowrap',
-        boxShadow: `0 4px 16px rgba(0,0,0,0.45), 0 0 0 1px ${accentColor}10`,
+        boxShadow: `var(--shadow-overlay), 0 0 0 1px ${accentColor}10`,
       }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 5 }}>
           <div style={{
@@ -212,8 +212,8 @@ function IdleBubble({ name, role, stateLabel, accentColor }: {
             flexShrink: 0,
           }} />
           <span style={{ color: accentColor, fontSize: 10, fontWeight: 700 }}>{name}</span>
-          <span style={{ color: '#374151', fontSize: 9 }}>·</span>
-          <span style={{ color: '#6b7280', fontSize: 9 }}>{stateLabel ?? role}</span>
+          <span style={{ color: 'var(--border-2)', fontSize: 9 }}>·</span>
+          <span style={{ color: 'var(--text-3)', fontSize: 9 }}>{stateLabel ?? role}</span>
         </div>
       </div>
       <div style={{

@@ -192,7 +192,7 @@ export default function SchedulePage() {
           borderBottom: '1px solid var(--border-1)',
         }}>
           <div className="flex items-center justify-between mb-4">
-            <button onClick={prevMonth} className="text-gray-600 hover:text-white transition-colors p-1 rounded-lg hover:bg-white/5">
+            <button onClick={prevMonth} className="text-text-3 hover:text-text-1 transition-colors p-1 rounded-lg hover:bg-white-5">
               <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
               </svg>
@@ -206,7 +206,7 @@ export default function SchedulePage() {
                 >오늘</button>
               )}
             </div>
-            <button onClick={nextMonth} className="text-gray-600 hover:text-white transition-colors p-1 rounded-lg hover:bg-white/5">
+            <button onClick={nextMonth} className="text-text-3 hover:text-text-1 transition-colors p-1 rounded-lg hover:bg-white-5">
               <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
               </svg>
@@ -259,15 +259,15 @@ export default function SchedulePage() {
             <div style={{ color: 'var(--text-3)', fontSize: 10, marginBottom: 8 }}>{MONTH_NAMES[viewMonth]} 통계</div>
             <div className="grid grid-cols-3 gap-2 text-center">
               <div>
-                <div style={{ color: 'var(--text-1)', fontWeight: 700, fontSize: 15 }}>{Object.values(monthSchedules).flat().length}</div>
+                <div className="tabular" style={{ color: 'var(--text-1)', fontWeight: 'var(--fw-title-sm)', fontSize: 'var(--fs-title-sm)' }}>{Object.values(monthSchedules).flat().length}</div>
                 <div style={{ color: 'var(--text-3)', fontSize: 9 }}>총 일정</div>
               </div>
               <div>
-                <div style={{ color: 'var(--text-1)', fontWeight: 700, fontSize: 15 }}>{Object.values(monthSchedules).filter(v => v.length > 0).length}</div>
+                <div className="tabular" style={{ color: 'var(--text-1)', fontWeight: 'var(--fw-title-sm)', fontSize: 'var(--fs-title-sm)' }}>{Object.values(monthSchedules).filter(v => v.length > 0).length}</div>
                 <div style={{ color: 'var(--text-3)', fontSize: 9 }}>일정 있는 날</div>
               </div>
               <div>
-                <div style={{ color: 'var(--text-1)', fontWeight: 700, fontSize: 15 }}>{Object.values(monthSchedules).flat().filter(s => s.category === 'Meeting').length}</div>
+                <div className="tabular" style={{ color: 'var(--text-1)', fontWeight: 'var(--fw-title-sm)', fontSize: 'var(--fs-title-sm)' }}>{Object.values(monthSchedules).flat().filter(s => s.category === 'Meeting').length}</div>
                 <div style={{ color: 'var(--text-3)', fontSize: 9 }}>미팅</div>
               </div>
             </div>
@@ -290,7 +290,7 @@ export default function SchedulePage() {
                   background: c.bg, border: `1px solid ${c.border}`,
                   display: 'flex', alignItems: 'center', gap: 6,
                 }}>
-                  <span style={{ fontSize: 10, fontWeight: 600, fontFamily: 'ui-monospace, monospace', color: 'var(--text-2)', flexShrink: 0 }}>{item.startTime}</span>
+                  <span style={{ fontSize: 10, fontWeight: 600, fontFamily: 'var(--mono)', color: 'var(--text-2)', flexShrink: 0 }}>{item.startTime}</span>
                   <span style={{ fontSize: 11, color: c.text, fontWeight: 500, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{item.title}</span>
                 </div>
               );
@@ -343,7 +343,7 @@ export default function SchedulePage() {
                   {/* hour label */}
                   <div style={{ width: 48, flexShrink: 0, paddingTop: isHour ? 3 : 0, paddingRight: 8, textAlign: 'right' }}>
                     {isHour && (
-                      <span style={{ fontSize: 10, color: 'var(--text-3)', fontFamily: 'ui-monospace, monospace', fontWeight: 500 }}>
+                      <span style={{ fontSize: 10, color: 'var(--text-3)', fontFamily: 'var(--mono)', fontWeight: 500 }}>
                         {String(hour).padStart(2,'0')}
                       </span>
                     )}
@@ -351,7 +351,7 @@ export default function SchedulePage() {
                   {/* grid line */}
                   <div style={{
                     flex: 1, height: '100%',
-                    borderTop: isHour ? '1px solid var(--border-1)' : '1px solid rgba(255,255,255,0.03)',
+                    borderTop: isHour ? '1px solid var(--border-1)' : '1px solid var(--white-3)',
                     position: 'relative',
                   }} />
                 </div>
@@ -407,7 +407,7 @@ export default function SchedulePage() {
                         {item.title}
                       </div>
                       {h >= SLOT_H * 2 && (
-                        <div style={{ fontSize: 9, color: 'var(--text-3)', fontFamily: 'ui-monospace, monospace' }}>
+                        <div style={{ fontSize: 9, color: 'var(--text-3)', fontFamily: 'var(--mono)' }}>
                           {item.startTime}{item.endTime ? ` – ${item.endTime}` : ''}
                         </div>
                       )}

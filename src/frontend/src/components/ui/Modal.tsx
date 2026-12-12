@@ -25,7 +25,7 @@ export function Modal({ open, onClose, title, children, width = 480, footer }: M
       onClick={onClose}
       style={{
         position: 'fixed', inset: 0, zIndex: 1000,
-        background: 'rgba(0,0,0,0.6)',
+        background: 'var(--overlay)',
         display: 'flex', alignItems: 'center', justifyContent: 'center',
         padding: 24,
         animation: 'toast-in var(--dur-3) var(--ease) forwards',
@@ -43,7 +43,7 @@ export function Modal({ open, onClose, title, children, width = 480, footer }: M
         }}
       >
         {title && (
-          <div style={{ padding: '18px 20px', borderBottom: '1px solid var(--border-1)', fontSize: 16, fontWeight: 600, color: 'var(--text-1)' }}>
+          <div style={{ padding: '18px 20px', borderBottom: '1px solid var(--border-1)', fontSize: 'var(--fs-title-sm)', fontWeight: 'var(--fw-title-sm)', color: 'var(--text-1)' }}>
             {title}
           </div>
         )}

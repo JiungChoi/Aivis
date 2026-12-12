@@ -19,20 +19,20 @@ export function DetailCard({
       position: 'absolute',
       right: 20,
       top: 60,
-      background: 'rgba(14,14,16,0.97)',
+      background: 'var(--bg-sunken)',
       backdropFilter: 'blur(24px)',
-      border: '1px solid rgba(255,255,255,0.08)',
-      borderRadius: 16,
+      border: '1px solid var(--border-1)',
+      borderRadius: 'var(--r-lg)',
       padding: '18px 20px',
       width: 240,
       zIndex: 30,
-      boxShadow: `0 24px 80px rgba(0,0,0,0.6), 0 0 0 1px rgba(255,255,255,0.04)`,
+      boxShadow: 'var(--shadow-overlay)',
     }}>
       {/* Header accent bar (solid branch colour) */}
       <div style={{
         position: 'absolute', top: 0, left: 20, right: 20, height: 2,
         background: color,
-        borderRadius: '0 0 2px 2px',
+        borderRadius: '0 0 var(--r-sm) var(--r-sm)',
         opacity: 0.8,
       }} />
 
@@ -43,21 +43,21 @@ export function DetailCard({
           position: 'absolute', top: 14, right: 14,
           width: 20, height: 20,
           display: 'flex', alignItems: 'center', justifyContent: 'center',
-          background: 'rgba(255,255,255,0.06)',
+          background: 'var(--white-6)',
           border: 'none',
-          borderRadius: 6,
+          borderRadius: 'var(--r-sm)',
           cursor: 'pointer',
-          color: 'rgba(235,235,245,0.35)',
+          color: 'var(--text-3)',
           fontSize: 10,
           transition: 'background 0.15s ease, color 0.15s ease',
         }}
         onMouseEnter={e => {
-          (e.currentTarget as HTMLElement).style.background = 'rgba(255,255,255,0.1)';
-          (e.currentTarget as HTMLElement).style.color = 'rgba(235,235,245,0.7)';
+          (e.currentTarget as HTMLElement).style.background = 'var(--border-1)';
+          (e.currentTarget as HTMLElement).style.color = 'var(--text-2)';
         }}
         onMouseLeave={e => {
-          (e.currentTarget as HTMLElement).style.background = 'rgba(255,255,255,0.06)';
-          (e.currentTarget as HTMLElement).style.color = 'rgba(235,235,245,0.35)';
+          (e.currentTarget as HTMLElement).style.background = 'var(--white-6)';
+          (e.currentTarget as HTMLElement).style.color = 'var(--text-3)';
         }}
       >x</button>
 
@@ -69,81 +69,74 @@ export function DetailCard({
         textTransform: 'uppercase',
         color,
         marginBottom: 8,
-        fontFamily: 'system-ui, -apple-system, sans-serif',
         opacity: 0.85,
       }}>{item.branch.label}</div>
 
       {/* Title */}
       <div style={{
-        color: 'rgba(235,235,245,0.92)',
+        color: 'var(--text-1)',
         fontSize: 14,
         fontWeight: 600,
         lineHeight: 1.35,
         marginBottom: sublabel ? 6 : 12,
-        fontFamily: 'system-ui, -apple-system, sans-serif',
         letterSpacing: '-0.01em',
       }}>{title}</div>
 
       {/* Sublabel */}
       {sublabel && (
         <div style={{
-          color: 'rgba(235,235,245,0.35)',
+          color: 'var(--text-3)',
           fontSize: 11,
           marginBottom: 14,
-          fontFamily: 'system-ui, -apple-system, sans-serif',
         }}>{sublabel}</div>
       )}
 
       {/* Separator */}
-      <div style={{ height: 1, background: 'rgba(255,255,255,0.06)', marginBottom: 12 }} />
+      <div style={{ height: 1, background: 'var(--white-6)', marginBottom: 12 }} />
 
       {/* Stats row */}
       <div style={{ display: 'flex', gap: 8 }}>
         {item.node && (
           <div style={{
             flex: 1,
-            background: 'rgba(255,255,255,0.03)',
-            borderRadius: 8,
+            background: 'var(--white-3)',
+            borderRadius: 'var(--r-md)',
             padding: '8px 10px',
-            border: '1px solid rgba(255,255,255,0.05)',
+            border: '1px solid var(--border-1)',
           }}>
             <div style={{
               color,
               fontSize: 16,
               fontWeight: 700,
               letterSpacing: '-0.02em',
-              fontFamily: 'system-ui, -apple-system, sans-serif',
             }}>{Math.round(item.node.weight * 100)}%</div>
             <div style={{
-              color: 'rgba(235,235,245,0.2)',
+              color: 'var(--text-3)',
               fontSize: 9,
               letterSpacing: '0.05em',
               textTransform: 'uppercase',
-              fontFamily: 'system-ui, -apple-system, sans-serif',
               marginTop: 2,
             }}>역량 수준</div>
           </div>
         )}
         <div style={{
           flex: 1,
-          background: 'rgba(255,255,255,0.03)',
-          borderRadius: 8,
+          background: 'var(--white-3)',
+          borderRadius: 'var(--r-md)',
           padding: '8px 10px',
-          border: '1px solid rgba(255,255,255,0.05)',
+          border: '1px solid var(--border-1)',
         }}>
           <div style={{
             color: item.branch.color,
             fontSize: 16,
             fontWeight: 700,
             letterSpacing: '-0.02em',
-            fontFamily: 'system-ui, -apple-system, sans-serif',
           }}>{nodeCount}</div>
           <div style={{
-            color: 'rgba(235,235,245,0.2)',
+            color: 'var(--text-3)',
             fontSize: 9,
             letterSpacing: '0.05em',
             textTransform: 'uppercase',
-            fontFamily: 'system-ui, -apple-system, sans-serif',
             marginTop: 2,
           }}>연결 노드</div>
         </div>
@@ -156,7 +149,7 @@ export function DetailCard({
           marginTop: 12,
           width: '100%',
           padding: '8px',
-          borderRadius: 10,
+          borderRadius: 'var(--r-md)',
           fontSize: 11,
           fontWeight: 600,
           background: `${color}1a`,
@@ -164,7 +157,6 @@ export function DetailCard({
           color,
           cursor: 'pointer',
           transition: 'all 0.15s ease',
-          fontFamily: 'system-ui, -apple-system, sans-serif',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',

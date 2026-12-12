@@ -84,9 +84,9 @@ export default function AnalyticsPage() {
         <div>
           <div style={{
             color: 'var(--text-1)',
-            fontWeight: 700,
-            fontSize: 15,
-            letterSpacing: '-0.01em',
+            fontWeight: 'var(--fw-title-sm)',
+            fontSize: 'var(--fs-title-sm)',
+            letterSpacing: 'var(--ls-heading)',
           }}>
             당신의 지식을 연결합니다
           </div>

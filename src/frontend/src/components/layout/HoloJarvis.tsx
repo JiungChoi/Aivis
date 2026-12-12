@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
 import WireframeGlobe from './WireframeGlobe';
+import { tokenRgb, withAlpha } from '../../utils/canvasColor';
 import './holo.css';
 
 // ── Waveform bars (canvas) ─────────────────────────────────────
@@ -39,6 +40,7 @@ function WaveformBars({ isRecording, isSpeaking, containerWidth }: WaveformProps
     if (!isActive) return;
 
     const now = Date.now();
+    const barColor = tokenRgb(isRecording ? '--danger' : '--accent');
     const xStart = (W - WAVEFORM_WIDTH) / 2;
 
     for (let i = 0; i < BAR_COUNT; i++) {
@@ -48,29 +50,11 @@ function WaveformBars({ isRecording, isSpeaking, containerWidth }: WaveformProps
       const x = xStart + i * (BAR_WIDTH + BAR_GAP);
       const y = H - barHeight;
 
-      const grad = ctx.createLinearGradient(x, y, x, H);
-      if (isRecording) {
-        grad.addColorStop(0, `rgba(255,60,60,0.9)`);
-        grad.addColorStop(0.5, `rgba(255,120,60,0.7)`);
-        grad.addColorStop(1, `rgba(255,60,60,0.2)`);
-      } else {
-        // Idle: accent-derived (var(--accent) #5E9EFF family)
-        grad.addColorStop(0, `rgba(94,158,255,0.9)`);
-        grad.addColorStop(0.5, `rgba(125,177,255,0.7)`);
-        grad.addColorStop(1, `rgba(94,158,255,0.12)`);
-      }
-
-      ctx.fillStyle = grad;
+      // Flat token color (recording = danger, idle = accent); no gradient / floor glow.
+      ctx.fillStyle = withAlpha(barColor, 0.85);
       ctx.beginPath();
       ctx.roundRect(x, y, BAR_WIDTH, barHeight, 2);
       ctx.fill();
-
-      // Ambient floor glow, ~50% attenuated
-      const glowGrad = ctx.createLinearGradient(x, H - 8, x, H);
-      glowGrad.addColorStop(0, isRecording ? 'rgba(255,80,0,0.12)' : 'rgba(94,158,255,0.12)');
-      glowGrad.addColorStop(1, 'rgba(0,0,0,0)');
-      ctx.fillStyle = glowGrad;
-      ctx.fillRect(x - 1, H - 8, BAR_WIDTH + 2, 8);
     }
 
     rafRef.current = requestAnimationFrame(drawFrame);
@@ -110,9 +94,6 @@ function AivisSpeechBubble({ text, sidebarWidth, rightAligned }: {
   text: string; sidebarWidth: number; rightAligned?: boolean;
 }) {
   const [displayed, setDisplayed] = useState('');
-  // Accent-derived holo palette (var(--accent) / var(--accent-hover))
-  const C  = '#5E9EFF';
-  const C2 = '#7DB1FF';
 
   useEffect(() => {
     setDisplayed('');
@@ -133,10 +114,10 @@ function AivisSpeechBubble({ text, sidebarWidth, rightAligned }: {
       zIndex: 60,
       maxWidth: 220,
       padding: '10px 13px',
-      background: '#020d18',
-      border: `1px solid ${C}60`,
-      borderRadius: 10,
-      boxShadow: `0 0 20px ${C}18, 0 4px 24px rgba(0,0,0,0.6)`,
+      background: 'var(--bg-3)',
+      border: '1px solid var(--accent-border)',
+      borderRadius: 'var(--r-md)',
+      boxShadow: 'var(--shadow-overlay)',
       animation: 'bubble-pop-in 0.3s ease forwards',
       pointerEvents: 'none',
     }}>
@@ -147,7 +128,7 @@ function AivisSpeechBubble({ text, sidebarWidth, rightAligned }: {
           width: 0, height: 0,
           borderTop: '7px solid transparent',
           borderBottom: '7px solid transparent',
-          borderLeft: `8px solid ${C}60`,
+          borderLeft: '8px solid var(--accent-border)',
         }} />
       ) : (
         <div style={{
@@ -155,16 +136,16 @@ function AivisSpeechBubble({ text, sidebarWidth, rightAligned }: {
           width: 0, height: 0,
           borderTop: '7px solid transparent',
           borderBottom: '7px solid transparent',
-          borderRight: `8px solid ${C}60`,
+          borderRight: '8px solid var(--accent-border)',
         }} />
       )}
-      <div style={{ color: C2, fontSize: 10, fontWeight: 700, marginBottom: 4,
-        letterSpacing: 1, textShadow: `0 0 8px ${C}80` }}>
+      <div style={{ color: 'var(--accent-hover)', fontSize: 10, fontWeight: 700, marginBottom: 4,
+        letterSpacing: 1 }}>
         AIVIS
       </div>
-      <p style={{ color: '#cfe0ff', fontSize: 11, lineHeight: 1.5, margin: 0 }}>
+      <p style={{ color: 'var(--text-1)', fontSize: 11, lineHeight: 1.5, margin: 0 }}>
         {displayed}
-        {displayed.length < text.length && <span style={{ color: C, opacity: 0.8 }}>|</span>}
+        {displayed.length < text.length && <span style={{ color: 'var(--accent)', opacity: 0.8 }}>|</span>}
       </p>
     </div>
   );

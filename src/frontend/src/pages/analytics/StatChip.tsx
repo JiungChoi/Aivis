@@ -3,7 +3,7 @@ export function StatChip({ label, value, color }: { label: string; value: number
     <div style={{
       display: 'flex', flexDirection: 'column', alignItems: 'center',
       padding: '6px 16px', borderRadius: 'var(--r-md)',
-      background: 'rgba(255,255,255,0.03)',
+      background: 'var(--white-3)',
       border: '1px solid var(--border-1)',
       gap: 2,
     }}>
@@ -19,7 +19,6 @@ export function StatChip({ label, value, color }: { label: string; value: number
         fontSize: 9,
         letterSpacing: '0.06em',
         textTransform: 'uppercase',
-        fontFamily: 'system-ui, -apple-system, sans-serif',
       }}>{label}</span>
     </div>
   );

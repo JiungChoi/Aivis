@@ -1,4 +1,5 @@
 import { create } from 'zustand';
+// aivis-lint-tokens: allow emoji — the gear below is the backend tool-progress marker (AgentOrchestrator "\u2699 {tool} 실행 중..."), a wire contract, not a UI icon.
 import { conversationService } from '../services/conversationService';
 import type { Message, Session } from '../types';
 

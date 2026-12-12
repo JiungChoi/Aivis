@@ -44,7 +44,7 @@ export function ObsidianButton() {
         onClick={() => setShowModal(true)}
         title="Obsidian 연동 설정"
         className={`text-xs transition-colors flex items-center gap-1 ${
-          settings?.isEnabled ? 'text-emerald-400 hover:text-emerald-300' : 'text-gray-600 hover:text-gray-400'
+          settings?.isEnabled ? 'text-ok hover:text-ok' : 'text-text-3 hover:text-text-2'
         }`}
       >
         <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor">
@@ -56,43 +56,43 @@ export function ObsidianButton() {
       {/* ── Obsidian 설정 모달 ── */}
       {showModal && (
         <>
-          <div className="fixed inset-0 z-50 bg-black/60" onClick={() => setShowModal(false)} />
+          <div className="fixed inset-0 z-50 bg-overlay" onClick={() => setShowModal(false)} />
           <div className="fixed z-50 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 rounded-2xl p-5 w-80"
-            style={{ background: '#1c1c1e', border: '1px solid #1e3a5a', boxShadow: '0 20px 60px rgba(0,0,0,0.6)' }}>
+            style={{ background: 'var(--bg-3)', border: '1px solid var(--border-2)', boxShadow: 'var(--shadow-modal)' }}>
             <div className="flex items-center justify-between mb-4">
               <div className="flex items-center gap-2">
-                <span className="text-white font-semibold text-sm">Obsidian 연동</span>
-                <span className={`text-[9px] px-1.5 py-0.5 rounded ${settings?.isEnabled ? 'bg-emerald-500/20 text-emerald-400' : 'bg-gray-500/20 text-gray-500'}`}>
+                <span className="text-text-1 font-semibold text-sm">Obsidian 연동</span>
+                <span className={`text-[9px] px-1.5 py-0.5 rounded ${settings?.isEnabled ? 'bg-ok-bg text-ok' : 'bg-white-6 text-text-3'}`}>
                   {settings?.isEnabled ? '연결됨' : '꺼짐'}
                 </span>
               </div>
-              <button onClick={() => setShowModal(false)} className="text-gray-600 hover:text-gray-300 text-lg leading-none">✕</button>
+              <button onClick={() => setShowModal(false)} className="text-text-3 hover:text-text-2 text-lg leading-none">✕</button>
             </div>
 
             <div className="space-y-3">
               {/* 활성화 토글 */}
               <div className="flex items-center justify-between">
-                <span className="text-gray-400 text-xs">연동 활성화</span>
+                <span className="text-text-2 text-xs">연동 활성화</span>
                 <button
                   onClick={() => setEnabled((v) => !v)}
-                  className={`w-10 h-5 rounded-full transition-colors relative ${enabled ? 'bg-emerald-500' : 'bg-gray-700'}`}
+                  className={`w-10 h-5 rounded-full transition-colors relative ${enabled ? 'bg-accent' : 'bg-border-2'}`}
                 >
-                  <span className={`absolute top-0.5 w-4 h-4 bg-white rounded-full transition-transform ${enabled ? 'translate-x-5' : 'translate-x-0.5'}`} />
+                  <span className={`absolute top-0.5 w-4 h-4 bg-text-1 rounded-full transition-transform ${enabled ? 'translate-x-5' : 'translate-x-0.5'}`} />
                 </button>
               </div>
 
               {/* Vault 경로 */}
               <div>
-                <label className="text-gray-500 text-[10px] mb-1 block">Vault 경로 (컨테이너 내부)</label>
+                <label className="text-text-3 text-[10px] mb-1 block">Vault 경로 (컨테이너 내부)</label>
                 <input
                   type="text"
                   value={vaultInput}
                   onChange={(e) => setVaultInput(e.target.value)}
                   placeholder="/vault"
-                  className="w-full rounded-lg text-[11px] px-2 py-1.5 focus:outline-none focus:ring-1 focus:ring-emerald-500/50 placeholder-gray-700"
-                  style={{ background: '#1c1c1e', border: '1px solid rgba(84,84,88,0.35)', color: '#d1d5db' }}
+                  className="w-full rounded-lg text-[11px] px-2 py-1.5 focus:outline-none focus:ring-1 focus:ring-accent-border placeholder-text-3"
+                  style={{ background: 'var(--bg-3)', border: '1px solid var(--border-1)', color: 'var(--text-2)' }}
                 />
-                <p className="text-gray-700 text-[9px] mt-1">
+                <p className="text-text-3 text-[9px] mt-1">
                   호스트 ~/Documents/AIVIS → 컨테이너 /vault 마운트됨
                 </p>
               </div>
@@ -101,21 +101,21 @@ export function ObsidianButton() {
               <div className="flex gap-2 pt-1">
                 <button
                   onClick={handleSave}
-                  className="flex-1 text-[11px] py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-medium transition-colors"
+                  className="flex-1 text-[11px] py-1.5 rounded-lg bg-accent hover:bg-accent-hover text-on-accent font-medium transition-colors"
                 >
                   저장
                 </button>
                 <button
                   onClick={handleSync}
                   disabled={!settings?.isEnabled || syncing}
-                  className="flex-1 text-[11px] py-1.5 rounded-lg bg-blue-600/70 hover:bg-blue-500/70 disabled:opacity-30 text-white transition-colors"
+                  className="flex-1 text-[11px] py-1.5 rounded-lg bg-bg2 border border-border-2 hover:bg-bg3 disabled:opacity-30 text-text-1 transition-colors"
                 >
                   {syncing ? '동기화 중...' : '전체 동기화'}
                 </button>
               </div>
 
               {syncMsg && (
-                <p className="text-emerald-400 text-[10px] text-center">{syncMsg}</p>
+                <p className="text-ok text-[10px] text-center">{syncMsg}</p>
               )}
             </div>
           </div>

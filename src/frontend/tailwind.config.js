@@ -1,6 +1,8 @@
 /** @type {import('tailwindcss').Config} */
-// Tokens live in src/index.css (:root). Here we only re-expose them to
-// Tailwind utilities as var() references — no literal values.
+// Tokens live in @aivis/ui-tokens (vendored to src/styles/ui-tokens/tokens.css). Here we only re-expose them to
+// Tailwind utilities as var() references — no literal values. Mirrors the package tailwind preset's names
+// (text-hero/kpi/title/body/meta, font-sans/mono) without importing it: this file is bind-mounted into the dev
+// container whose node_modules may predate the package.
 export default {
   content: ['./index.html', './src/**/*.{ts,tsx}'],
   theme: {
@@ -31,6 +33,25 @@ export default {
         danger: 'var(--danger)',
         'danger-bg': 'var(--danger-bg)',
         'danger-border': 'var(--danger-border)',
+        'white-3': 'var(--white-3)',
+        'white-5': 'var(--white-5)',
+        'white-6': 'var(--white-6)',
+        overlay: 'var(--overlay)',
+      },
+      fontFamily: {
+        sans: 'var(--font)',
+        mono: 'var(--mono)',
+      },
+      fontSize: {
+        caption: ['var(--fs-caption)', { lineHeight: 'var(--lh-caption)' }],
+        meta: ['var(--fs-meta)', { lineHeight: 'var(--lh-meta)' }],
+        'body-sm': ['var(--fs-body-sm)', { lineHeight: 'var(--lh-body-sm)' }],
+        body: ['var(--fs-body)', { lineHeight: 'var(--lh-body)' }],
+        'title-sm': ['var(--fs-title-sm)', { lineHeight: 'var(--lh-title-sm)' }],
+        title: ['var(--fs-title)', { lineHeight: 'var(--lh-title)' }],
+        kpi: ['var(--fs-kpi)', { lineHeight: 'var(--lh-kpi)' }],
+        display: ['var(--fs-display)', { lineHeight: 'var(--lh-display)' }],
+        hero: ['var(--fs-hero)', { lineHeight: 'var(--lh-hero)' }],
       },
       borderRadius: {
         sm: 'var(--r-sm)',

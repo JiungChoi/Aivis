@@ -7,7 +7,7 @@
     "build": "tsc && vite build",
     "electron:dev": "concurrently \"vite\" \"electron .\"",
     "sync:tokens": "node scripts/sync-ui-tokens.mjs",
-    "lint:tokens": "node scripts/sync-ui-tokens.mjs --check && node node_modules/@aivis/ui-tokens/scripts/lint-tokens.mjs src/pages/ServicesPage.tsx src/pages/services src/services/controlPlaneService.ts --ext .css,.tsx,.ts",
+    "lint:tokens": "node scripts/sync-ui-tokens.mjs --check && node node_modules/@aivis/ui-tokens/scripts/lint-tokens.mjs src --ext .css,.tsx,.ts",
     "electron:build": "vite build && electron-builder"
   },
   "dependencies": {

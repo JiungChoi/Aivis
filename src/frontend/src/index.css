@@ -2,116 +2,19 @@
 @tailwind components;
 @tailwind utilities;
 
-/* ══════════════════════════════════════════════════════════════
-   AIVIS Design Tokens v1 — Dark Premium (Fable, 2026-07-04)
-   Single source of truth. Tailwind config only references var().
-   ══════════════════════════════════════════════════════════════ */
-:root {
-  /* Background layers + sunken */
-  --bg-0: #0A0A0C;      /* app base */
-  --bg-1: #111113;      /* surface: sidebar, section, sticky header */
-  --bg-2: #17171A;      /* card */
-  --bg-3: #1D1D21;      /* elevated: dropdown, modal, hover row, toast */
-  --bg-sunken: #0E0E10; /* input interior */
-
-  /* Borders */
-  --border-1: rgba(255,255,255,0.07);  /* hairline */
-  --border-2: rgba(255,255,255,0.12);  /* interactive, card hover */
-  --border-3: rgba(255,255,255,0.18);  /* active / selected */
-
-  /* Text */
-  --text-1: #EDEDEF;
-  --text-2: #A0A0A8;
-  --text-3: #6B6B74;
-
-  /* Single accent + info reuse */
-  --accent: #5E9EFF;
-  --accent-hover: #7DB1FF;
-  --accent-bg: rgba(94,158,255,0.12);
-  --accent-border: rgba(94,158,255,0.35);
-  --on-accent: #0B1526;
-
-  /* Status */
-  --ok: #4CC38A;     --ok-bg: rgba(76,195,138,0.12);    --ok-border: rgba(76,195,138,0.30);
-  --warn: #E3B341;   --warn-bg: rgba(227,179,65,0.12);  --warn-border: rgba(227,179,65,0.30);
-  --danger: #E5646E; --danger-bg: rgba(229,100,110,0.12); --danger-border: rgba(229,100,110,0.30);
-
-  /* Radius (only these four) */
-  --r-sm: 6px;   --r-md: 10px;  --r-lg: 12px;  --r-full: 999px;
-
-  /* Overlay shadows only (no card shadow, no color glow) */
-  --shadow-overlay: 0 8px 24px rgba(0,0,0,0.4);
-  --shadow-modal: 0 16px 48px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,255,255,0.04);
-
-  /* Motion */
-  --dur-1: 100ms;  --dur-2: 150ms;  --dur-3: 200ms;
-  --ease: cubic-bezier(0.25,0.1,0.25,1);
-}
-
-* { box-sizing: border-box; }
-
-body {
-  margin: 0;
-  font-family: 'Pretendard Variable', Pretendard, -apple-system, 'Apple SD Gothic Neo', system-ui, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  background: var(--bg-0);
-  color: var(--text-1);
-}
-
-/* Headings only get slight negative tracking; Korean body stays 0. */
-h1, h2, h3, h4, h5, h6 { letter-spacing: -0.01em; }
+/* Tokens (colors, type, spacing, radius, motion) come from @aivis/ui-tokens (src/styles/ui-tokens/tokens.css,
+   vendored by `npm run sync:tokens`); reset/focus/scrollbar/keyframes from its base.css in the aivis-base layer
+   (src/styles/base-layer.css). App-only tokens live in src/styles/app-tokens.css. Keep this file free of literals.
+   Note: Tailwind preflight above is unlayered, so it still wins over the layered base (a stays color: inherit,
+   headings keep inherited size/weight) — the legacy look is preserved on purpose. */
 
 #root {
   background: var(--bg-0);
   min-height: 100vh;
 }
 
-/* Tabular numerals helper for KPIs / tables / hashes */
-.tabular { font-variant-numeric: tabular-nums; }
-
-/* ── Skeleton shimmer (opacity pulse only, no gradient slide) ── */
-@keyframes skeleton-pulse {
-  0%, 100% { opacity: 0.5; }
-  50%      { opacity: 0.85; }
-}
-
-/* ── Live dot (2s) ── */
-@keyframes live-dot {
-  0%, 100% { opacity: 1; }
-  50%      { opacity: 0.35; }
-}
-
-/* ── Overlay entrance (opacity + translateY) ── */
-@keyframes overlay-in {
-  from { opacity: 0; transform: translateY(8px); }
-  to   { opacity: 1; transform: translateY(0); }
-}
-
-@keyframes toast-in {
-  from { opacity: 0; transform: translateY(4px); }
-  to   { opacity: 1; transform: translateY(0); }
-}
-
-/* ── Scrollbar (thin) ── */
-::-webkit-scrollbar { width: 8px; height: 8px; }
-::-webkit-scrollbar-track { background: transparent; }
-::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.10); border-radius: var(--r-full); }
-::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.18); }
-
-::selection { background: var(--accent-bg); color: var(--text-1); }
-
-a { color: inherit; text-decoration: none; }
-
 input[type='date']::-webkit-calendar-picker-indicator { opacity: 0.4; filter: invert(1); cursor: pointer; }
 input[type='time']::-webkit-calendar-picker-indicator { opacity: 0; }
-
-/* Visible keyboard focus ring (does not affect mouse users). */
-:focus-visible {
-  outline: 2px solid var(--accent-border);
-  outline-offset: 2px;
-  border-radius: var(--r-sm);
-}
 
 /* ══════════════════════════════════════════════════════════════
    UI primitive classes (consumed by src/components/ui/*).
@@ -126,16 +29,16 @@ input[type='time']::-webkit-calendar-picker-indicator { opacity: 0; }
   transition: background var(--dur-2) var(--ease), border-color var(--dur-2) var(--ease), color var(--dur-1) var(--ease);
 }
 .ui-btn:disabled { opacity: 0.45; cursor: not-allowed; }
-.ui-btn-sm { height: 32px; padding: 0 12px; font-size: 13px; }
-.ui-btn-md { height: 36px; padding: 0 14px; font-size: 14px; }
+.ui-btn-sm { height: 32px; padding: 0 12px; font-size: var(--fs-body-sm); }
+.ui-btn-md { height: 36px; padding: 0 14px; font-size: var(--fs-body); }
 .ui-btn-primary { background: var(--accent); color: var(--on-accent); }
 .ui-btn-primary:not(:disabled):hover { background: var(--accent-hover); }
 .ui-btn-secondary { background: var(--bg-2); border-color: var(--border-2); color: var(--text-1); }
 .ui-btn-secondary:not(:disabled):hover { background: var(--bg-3); }
 .ui-btn-ghost { background: transparent; color: var(--text-2); }
-.ui-btn-ghost:not(:disabled):hover { background: rgba(255,255,255,0.06); color: var(--text-1); }
+.ui-btn-ghost:not(:disabled):hover { background: var(--white-6); color: var(--text-1); }
 .ui-btn-danger { background: var(--danger-bg); border-color: var(--danger-border); color: var(--danger); }
-.ui-btn-danger:not(:disabled):hover { background: rgba(229,100,110,0.18); }
+.ui-btn-danger:not(:disabled):hover { background: color-mix(in srgb, var(--danger) 18%, transparent); }
 
 /* ── Card ── */
 .ui-card {
@@ -148,10 +51,10 @@ input[type='time']::-webkit-calendar-picker-indicator { opacity: 0; }
 /* ── Badge ── */
 .ui-badge {
   display: inline-flex; align-items: center; height: 20px; padding: 0 8px;
-  border-radius: var(--r-full); font-size: 11px; font-weight: 500; line-height: 1;
+  border-radius: var(--r-full); font-size: var(--fs-caption); font-weight: 500; line-height: 1;
   border: 1px solid transparent;
 }
-.ui-badge-neutral { background: rgba(255,255,255,0.06); color: var(--text-2); }
+.ui-badge-neutral { background: var(--white-6); color: var(--text-2); }
 .ui-badge-accent  { background: var(--accent-bg); color: var(--accent); }
 .ui-badge-ok      { background: var(--ok-bg); color: var(--ok); }
 .ui-badge-warn    { background: var(--warn-bg); color: var(--warn); }
@@ -161,39 +64,22 @@ input[type='time']::-webkit-calendar-picker-indicator { opacity: 0; }
 .ui-field {
   width: 100%; height: 36px; padding: 0 12px;
   background: var(--bg-sunken); border: 1px solid var(--border-1);
-  border-radius: var(--r-sm); color: var(--text-1); font-size: 14px;
+  border-radius: var(--r-sm); color: var(--text-1); font-size: var(--fs-body);
   transition: border-color var(--dur-2) var(--ease), box-shadow var(--dur-2) var(--ease);
 }
 .ui-field::placeholder { color: var(--text-3); }
 .ui-field:focus { outline: none; border-color: var(--accent-border); box-shadow: 0 0 0 3px var(--accent-bg); }
 textarea.ui-field { height: auto; padding: 10px 12px; line-height: 1.5; resize: vertical; }
 select.ui-field { cursor: pointer; appearance: none;
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%236B6B74' stroke-width='1.5'><path d='M6 9l6 6 6-6'/></svg>");
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%238E8E97' stroke-width='1.5'><path d='M6 9l6 6 6-6'/></svg>");
   background-repeat: no-repeat; background-position: right 10px center; padding-right: 34px; }
-.ui-label { display: block; font-size: 12px; font-weight: 500; color: var(--text-2); margin-bottom: 6px; }
+.ui-label { display: block; font-size: var(--fs-meta); font-weight: 500; color: var(--text-2); margin-bottom: 6px; }
 
 /* ── Skeleton ── */
-.ui-skeleton { background: rgba(255,255,255,0.05); border-radius: var(--r-sm); animation: skeleton-pulse 1.6s var(--ease) infinite; }
+.ui-skeleton { background: var(--white-5); border-radius: var(--r-sm); animation: ui-skeleton-pulse 1.6s var(--ease) infinite; }
 
 /* Compat with @aivis/ui-tokens components.css (min-height tap target): keep legacy 32px small
    buttons on mouse/trackpad; touch devices still get the 44px target. */
 @media (pointer: fine) {
   .ui-btn-sm { min-height: 32px; }
-}
-
-/* Keyframes used by @aivis/ui-tokens components (base.css is not imported yet). */
-@keyframes ui-skeleton-pulse { 0%, 100% { opacity: 0.5; } 50% { opacity: 0.85; } }
-@keyframes ui-live-dot { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
-@keyframes ui-overlay-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
-@keyframes ui-sheet-in { from { transform: translateY(100%); } to { transform: translateY(0); } }
-@keyframes ui-fade-in { from { opacity: 0; } to { opacity: 1; } }
-
-/* Respect reduced-motion. */
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: 0.001ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.001ms !important;
-    scroll-behavior: auto !important;
-  }
 }

@@ -1,0 +1,5 @@
+/* @aivis/ui-tokens base.css (reset, body font, focus ring, scrollbar, reduced-motion, shared keyframes) as a cascade
+   layer. Everything outside the layer (Tailwind preflight/utilities, index.css, inline styles) wins regardless of
+   specificity, so base's `a:hover { color: accent; underline }` and `svg { display: block }` never override app rules.
+   Same pattern as Aivis-Mobile v0.13.2 (web/src/styles/base-layer.css). */
+@import './ui-tokens/base.css' layer(aivis-base);

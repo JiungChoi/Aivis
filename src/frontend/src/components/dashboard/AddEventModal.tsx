@@ -34,7 +34,7 @@ export function AddEventModal({ startTime: initialStart, endTime: initialEnd, on
     <div
       style={{
         position: 'fixed', inset: 0, zIndex: 9999,
-        background: 'rgba(0,0,0,0.6)',
+        background: 'var(--overlay)',
         backdropFilter: 'blur(8px)',
         display: 'flex', alignItems: 'center', justifyContent: 'center',
       }}
@@ -43,16 +43,16 @@ export function AddEventModal({ startTime: initialStart, endTime: initialEnd, on
       <div
         style={{
           width: 340,
-          background: '#1c1c1e',
-          borderRadius: 16,
+          background: 'var(--bg-3)',
+          borderRadius: 'var(--r-lg)',
           padding: 24,
-          border: '1px solid rgba(255,255,255,0.08)',
-          boxShadow: '0 24px 80px rgba(0,0,0,0.7)',
+          border: '1px solid var(--border-1)',
+          boxShadow: 'var(--shadow-modal)',
         }}
         onMouseDown={(e) => e.stopPropagation()}
       >
         <div style={{ marginBottom: 16 }}>
-          <div style={{ color: 'rgba(235,235,245,0.5)', fontSize: 11, marginBottom: 4 }}>새 일정 추가</div>
+          <div style={{ color: 'var(--text-2)', fontSize: 11, marginBottom: 4 }}>새 일정 추가</div>
           <input
             type="text"
             placeholder="일정 이름"
@@ -61,8 +61,8 @@ export function AddEventModal({ startTime: initialStart, endTime: initialEnd, on
             onKeyDown={(e) => { if (e.key === 'Enter') handleConfirm(); }}
             autoFocus
             style={{
-              width: '100%', background: 'transparent', border: 'none', borderBottom: '1px solid rgba(255,255,255,0.12)',
-              outline: 'none', color: '#f1f5f9', fontSize: 16, fontWeight: 500,
+              width: '100%', background: 'transparent', border: 'none', borderBottom: '1px solid var(--border-2)',
+              outline: 'none', color: 'var(--text-1)', fontSize: 16, fontWeight: 500,
               padding: '4px 0 8px', caretColor: 'var(--accent)',
             }}
           />
@@ -70,27 +70,27 @@ export function AddEventModal({ startTime: initialStart, endTime: initialEnd, on
 
         <div style={{ display: 'flex', gap: 12, marginBottom: 16 }}>
           <div style={{ flex: 1 }}>
-            <div style={{ color: 'rgba(235,235,245,0.4)', fontSize: 10, marginBottom: 4 }}>시작</div>
+            <div style={{ color: 'var(--text-3)', fontSize: 10, marginBottom: 4 }}>시작</div>
             <input
               type="time"
               value={startTime}
               onChange={(e) => setStartTime(e.target.value)}
               style={{
-                width: '100%', background: '#2c2c2e', border: '1px solid rgba(255,255,255,0.08)',
-                borderRadius: 8, outline: 'none', color: 'var(--accent)', fontSize: 13,
+                width: '100%', background: 'var(--bg-sunken)', border: '1px solid var(--border-1)',
+                borderRadius: 'var(--r-md)', outline: 'none', color: 'var(--accent)', fontSize: 13,
                 fontWeight: 500, padding: '6px 10px',
               }}
             />
           </div>
           <div style={{ flex: 1 }}>
-            <div style={{ color: 'rgba(235,235,245,0.4)', fontSize: 10, marginBottom: 4 }}>종료</div>
+            <div style={{ color: 'var(--text-3)', fontSize: 10, marginBottom: 4 }}>종료</div>
             <input
               type="time"
               value={endTime}
               onChange={(e) => setEndTime(e.target.value)}
               style={{
-                width: '100%', background: '#2c2c2e', border: '1px solid rgba(255,255,255,0.08)',
-                borderRadius: 8, outline: 'none', color: 'var(--accent)', fontSize: 13,
+                width: '100%', background: 'var(--bg-sunken)', border: '1px solid var(--border-1)',
+                borderRadius: 'var(--r-md)', outline: 'none', color: 'var(--accent)', fontSize: 13,
                 fontWeight: 500, padding: '6px 10px',
               }}
             />
@@ -98,17 +98,17 @@ export function AddEventModal({ startTime: initialStart, endTime: initialEnd, on
         </div>
 
         <div style={{ marginBottom: 20 }}>
-          <div style={{ color: 'rgba(235,235,245,0.4)', fontSize: 10, marginBottom: 8 }}>카테고리</div>
+          <div style={{ color: 'var(--text-3)', fontSize: 10, marginBottom: 8 }}>카테고리</div>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
             {SCHEDULE_CATEGORIES.map(({ value, label }) => (
               <button
                 key={value}
                 onClick={() => setCategory(value)}
                 style={{
-                  padding: '4px 10px', borderRadius: 20, fontSize: 11, fontWeight: 500, cursor: 'pointer',
-                  border: `1px solid ${category === value ? 'var(--accent-border)' : 'rgba(255,255,255,0.08)'}`,
-                  background: category === value ? 'var(--accent-bg)' : 'rgba(255,255,255,0.04)',
-                  color: category === value ? 'var(--accent)' : 'rgba(235,235,245,0.4)',
+                  padding: '4px 10px', borderRadius: 'var(--r-full)', fontSize: 11, fontWeight: 500, cursor: 'pointer',
+                  border: `1px solid ${category === value ? 'var(--accent-border)' : 'var(--white-6)'}`,
+                  background: category === value ? 'var(--accent-bg)' : 'var(--white-3)',
+                  color: category === value ? 'var(--accent)' : 'var(--text-3)',
                   transition: 'all 0.15s ease',
                 }}
               >{label}</button>
@@ -120,15 +120,15 @@ export function AddEventModal({ startTime: initialStart, endTime: initialEnd, on
           <button
             onClick={onClose}
             style={{
-              padding: '10px 16px', borderRadius: 10, fontSize: 13, cursor: 'pointer',
-              border: 'none', background: 'transparent', color: 'rgba(235,235,245,0.4)',
+              padding: '10px 16px', borderRadius: 'var(--r-md)', fontSize: 13, cursor: 'pointer',
+              border: 'none', background: 'transparent', color: 'var(--text-3)',
             }}
           >취소</button>
           <button
             onClick={handleConfirm}
             disabled={!title.trim() || submitting}
             style={{
-              flex: 1, padding: '10px', borderRadius: 10, fontSize: 13, fontWeight: 600,
+              flex: 1, padding: '10px', borderRadius: 'var(--r-md)', fontSize: 13, fontWeight: 600,
               border: 'none', cursor: title.trim() ? 'pointer' : 'default',
               background: title.trim() ? 'var(--accent)' : 'var(--accent-bg)',
               color: title.trim() ? 'var(--on-accent)' : 'var(--text-3)',

@@ -3,7 +3,7 @@ import { memoryService, type MemoryItem } from '../services/memoryService';
 import { toast } from '../stores/toastStore';
 
 // Neutral chrome for all source badges (single-accent design system)
-const SOURCE_BADGE_STYLE = { background: 'rgba(255,255,255,0.06)', color: 'var(--text-2)', borderRadius: 'var(--r-full)' } as const;
+const SOURCE_BADGE_STYLE = { background: 'var(--white-6)', color: 'var(--text-2)', borderRadius: 'var(--r-full)' } as const;
 
 const SOURCE_LABELS: Record<string, string> = {
   conversation: 'AI가 배운 것',
@@ -119,7 +119,7 @@ export default function MemoryPage() {
               style={{
                 width: 24, height: 24, borderRadius: 'var(--r-full)',
                 display: 'flex', alignItems: 'center', justifyContent: 'center',
-                background: showAddForm ? 'rgba(255,255,255,0.06)' : 'var(--accent-bg)',
+                background: showAddForm ? 'var(--white-6)' : 'var(--accent-bg)',
                 border: `1px solid ${showAddForm ? 'var(--border-2)' : 'var(--accent-border)'}`,
                 color: showAddForm ? 'var(--text-3)' : 'var(--accent)',
                 fontSize: 16, lineHeight: 1, cursor: 'pointer',
@@ -140,7 +140,7 @@ export default function MemoryPage() {
               placeholder="검색..."
               value={search}
               onChange={e => setSearch(e.target.value)}
-              className="w-full text-[11px] focus:outline-none placeholder-gray-700"
+              className="w-full text-[11px] focus:outline-none placeholder-text-3"
               style={{
                 background: 'var(--bg-sunken)', border: '1px solid var(--border-1)',
                 color: 'var(--text-1)', padding: '7px 10px 7px 27px', borderRadius: 'var(--r-sm)',
@@ -171,7 +171,7 @@ export default function MemoryPage() {
                   width: '100%', background: 'transparent', border: 'none', outline: 'none',
                   color: 'var(--text-1)', fontSize: 12, fontWeight: 500, caretColor: 'var(--accent)',
                 }}
-                className="placeholder-gray-700"
+                className="placeholder-text-3"
               />
             </div>
             <div style={{ height: 1, background: 'var(--border-1)', margin: '0 12px' }} />
@@ -185,7 +185,7 @@ export default function MemoryPage() {
                   width: '100%', background: 'transparent', border: 'none', outline: 'none',
                   color: 'var(--text-2)', fontSize: 11, resize: 'none', caretColor: 'var(--accent)',
                 }}
-                className="placeholder-gray-800"
+                className="placeholder-text-3"
               />
             </div>
             <div style={{

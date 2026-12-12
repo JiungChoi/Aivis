@@ -41,7 +41,7 @@ function ResultIcon({ type }: { type: ResultType }) {
   return (
     <div style={{
       width: 30, height: 30, borderRadius: 'var(--r-sm)', flexShrink: 0,
-      background: 'rgba(255,255,255,0.06)', border: '1px solid var(--border-1)',
+      background: 'var(--white-6)', border: '1px solid var(--border-1)',
       display: 'flex', alignItems: 'center', justifyContent: 'center',
       color: 'var(--text-2)',
     }}>
@@ -170,7 +170,7 @@ export default function CommandPalette({ open, onClose, onNavigate }: CommandPal
     <div
       style={{
         position: 'fixed', inset: 0, zIndex: 9999,
-        background: 'rgba(0,0,0,0.6)', backdropFilter: 'blur(4px)',
+        background: 'var(--overlay)', backdropFilter: 'blur(4px)',
         display: 'flex', alignItems: 'flex-start', justifyContent: 'center',
         paddingTop: 96,
       }}
@@ -210,7 +210,7 @@ export default function CommandPalette({ open, onClose, onNavigate }: CommandPal
           />
           <span style={{
             fontSize: 11, color: 'var(--text-3)', padding: '3px 7px',
-            background: 'rgba(255,255,255,0.06)', borderRadius: 'var(--r-sm)',
+            background: 'var(--white-6)', borderRadius: 'var(--r-sm)',
             letterSpacing: '0.05em',
           }}>ESC</span>
         </div>

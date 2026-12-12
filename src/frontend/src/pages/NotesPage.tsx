@@ -4,8 +4,8 @@ import { toast } from '../stores/toastStore';
 import { RenderMarkdown } from '../components/markdown/Markdown';
 
 const SOURCE_COLORS: Record<string, string> = {
-  conversation: 'bg-blue-500/20 text-blue-400',
-  manual:       'bg-emerald-500/20 text-emerald-400',
+  conversation: 'bg-accent-bg text-accent',
+  manual:       'bg-ok-bg text-ok',
 };
 
 const SOURCE_LABELS: Record<string, string> = {
@@ -94,15 +94,15 @@ export default function NotesPage() {
         <div className="px-4 pt-5 pb-3 flex-shrink-0" style={{ background: 'var(--bg-1)' }}>
           <div className="flex items-center justify-between mb-3">
             <div>
-              <div className="text-white font-semibold text-sm">노트</div>
-              <div className="text-gray-600 text-[10px] mt-0.5">AI가 저장하거나 직접 작성한 노트</div>
+              <div className="text-text-1 font-semibold text-sm">노트</div>
+              <div className="text-text-3 text-[10px] mt-0.5">AI가 저장하거나 직접 작성한 노트</div>
             </div>
             <button
               onClick={() => { setShowAddForm(v => !v); setSelected(null); }}
               style={{
                 width: 24, height: 24, borderRadius: '50%',
                 display: 'flex', alignItems: 'center', justifyContent: 'center',
-                background: showAddForm ? 'rgba(255,255,255,0.06)' : 'var(--accent-bg)',
+                background: showAddForm ? 'var(--white-6)' : 'var(--accent-bg)',
                 border: `1px solid ${showAddForm ? 'var(--border-2)' : 'var(--accent-border)'}`,
                 color: showAddForm ? 'var(--text-3)' : 'var(--accent)',
                 fontSize: 16, lineHeight: 1, cursor: 'pointer',
@@ -116,7 +116,7 @@ export default function NotesPage() {
           {/* 검색 */}
           <div style={{ position: 'relative' }}>
             <svg
-              style={{ position: 'absolute', left: 9, top: '50%', transform: 'translateY(-50%)', width: 11, height: 11, color: '#4b5563', pointerEvents: 'none' }}
+              style={{ position: 'absolute', left: 9, top: '50%', transform: 'translateY(-50%)', width: 11, height: 11, color: 'var(--text-3)', pointerEvents: 'none' }}
               fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24"
             >
               <circle cx="11" cy="11" r="8"/><path strokeLinecap="round" d="m21 21-4.35-4.35"/>
@@ -126,7 +126,7 @@ export default function NotesPage() {
               placeholder="검색..."
               value={search}
               onChange={e => setSearch(e.target.value)}
-              className="w-full text-[11px] focus:outline-none placeholder-gray-700"
+              className="w-full text-[11px] focus:outline-none placeholder-text-3"
               style={{ background: 'var(--bg-sunken)', border: '1px solid var(--border-1)', borderRadius: 'var(--r-sm)', color: 'var(--text-1)', padding: '7px 10px 7px 27px' }}
             />
           </div>
@@ -150,42 +150,42 @@ export default function NotesPage() {
                 value={newTitle}
                 onChange={e => setNewTitle(e.target.value)}
                 autoFocus
-                style={{ width: '100%', background: 'transparent', border: 'none', outline: 'none', color: '#f1f5f9', fontSize: 12, fontWeight: 500, caretColor: 'var(--accent)' }}
-                className="placeholder-gray-700"
+                style={{ width: '100%', background: 'transparent', border: 'none', outline: 'none', color: 'var(--text-1)', fontSize: 12, fontWeight: 500, caretColor: 'var(--accent)' }}
+                className="placeholder-text-3"
               />
             </div>
-            <div style={{ height: 1, background: 'rgba(255,255,255,0.05)', margin: '0 12px' }} />
+            <div style={{ height: 1, background: 'var(--white-5)', margin: '0 12px' }} />
             <div style={{ padding: '7px 12px' }}>
               <textarea
                 placeholder="내용을 입력하세요 (마크다운 지원)"
                 value={newContent}
                 onChange={e => setNewContent(e.target.value)}
                 rows={3}
-                style={{ width: '100%', background: 'transparent', border: 'none', outline: 'none', color: '#6b7280', fontSize: 11, resize: 'none', caretColor: 'var(--accent)' }}
-                className="placeholder-gray-800"
+                style={{ width: '100%', background: 'transparent', border: 'none', outline: 'none', color: 'var(--text-3)', fontSize: 11, resize: 'none', caretColor: 'var(--accent)' }}
+                className="placeholder-text-3"
               />
             </div>
-            <div style={{ height: 1, background: 'rgba(255,255,255,0.05)', margin: '0 12px' }} />
+            <div style={{ height: 1, background: 'var(--white-5)', margin: '0 12px' }} />
             <div style={{ padding: '5px 12px 7px' }}>
               <input
                 type="text"
                 placeholder="태그 (쉼표로 구분, 선택사항)"
                 value={newTags}
                 onChange={e => setNewTags(e.target.value)}
-                style={{ width: '100%', background: 'transparent', border: 'none', outline: 'none', color: '#4b5563', fontSize: 10, caretColor: 'var(--accent)' }}
-                className="placeholder-gray-800"
+                style={{ width: '100%', background: 'transparent', border: 'none', outline: 'none', color: 'var(--text-3)', fontSize: 10, caretColor: 'var(--accent)' }}
+                className="placeholder-text-3"
               />
             </div>
-            <div style={{ display: 'flex', gap: 5, padding: '6px 12px 10px', borderTop: '1px solid rgba(255,255,255,0.05)' }}>
+            <div style={{ display: 'flex', gap: 5, padding: '6px 12px 10px', borderTop: '1px solid var(--border-1)' }}>
               <button
                 onClick={() => { setShowAddForm(false); setNewTitle(''); setNewContent(''); setNewTags(''); }}
-                style={{ padding: '5px 9px', borderRadius: 7, fontSize: 10, cursor: 'pointer', border: '1px solid rgba(255,255,255,0.08)', background: 'transparent', color: '#6b7280' }}
+                style={{ padding: '5px 9px', borderRadius: 'var(--r-sm)', fontSize: 10, cursor: 'pointer', border: '1px solid var(--border-1)', background: 'transparent', color: 'var(--text-3)' }}
               >취소</button>
               <button
                 onClick={handleAdd}
                 disabled={!newTitle.trim() || !newContent.trim() || saving}
                 style={{
-                  flex: 1, padding: '5px', borderRadius: 7, fontSize: 10, fontWeight: 600, border: 'none',
+                  flex: 1, padding: '5px', borderRadius: 'var(--r-sm)', fontSize: 10, fontWeight: 600, border: 'none',
                   background: (newTitle.trim() && newContent.trim()) ? 'var(--accent)' : 'var(--accent-bg)',
                   color: (newTitle.trim() && newContent.trim()) ? 'var(--on-accent)' : 'var(--text-3)',
                   cursor: (newTitle.trim() && newContent.trim()) ? 'pointer' : 'default',
@@ -200,16 +200,16 @@ export default function NotesPage() {
         <div className="flex-1 overflow-y-auto px-3 pb-3 space-y-1.5">
           {loading ? (
             Array.from({ length: 5 }).map((_, i) => (
-              <div key={i} className="rounded-xl p-3 animate-pulse" style={{ background: '#1c1c1e', border: '1px solid rgba(84,84,88,0.35)' }}>
-                <div className="h-2.5 bg-gray-800 rounded w-2/3 mb-2" />
-                <div className="h-2 bg-gray-800 rounded w-full mb-1" />
-                <div className="h-2 bg-gray-800 rounded w-3/4" />
+              <div key={i} className="rounded-xl p-3 animate-pulse" style={{ background: 'var(--bg-3)', border: '1px solid var(--border-1)' }}>
+                <div className="h-2.5 bg-white-6 rounded w-2/3 mb-2" />
+                <div className="h-2 bg-white-6 rounded w-full mb-1" />
+                <div className="h-2 bg-white-6 rounded w-3/4" />
               </div>
             ))
           ) : error ? (
             <div className="text-center py-8">
-              <div className="text-red-400 text-[11px] mb-2">노트를 불러오지 못했습니다.</div>
-              <button onClick={load} className="text-[11px] text-blue-400 hover:text-blue-300 underline">재시도</button>
+              <div className="text-danger text-[11px] mb-2">노트를 불러오지 못했습니다.</div>
+              <button onClick={load} className="text-[11px] text-accent hover:text-accent-hover underline">재시도</button>
             </div>
           ) : notes.length === 0 ? (
             search ? (
@@ -286,22 +286,22 @@ export default function NotesPage() {
               >
                 <div className="flex items-start justify-between gap-2">
                   <div className="flex-1 min-w-0">
-                    <div className="text-white text-[11px] font-medium truncate">{n.title}</div>
-                    <div className="text-gray-500 text-[10px] mt-0.5 line-clamp-2 leading-snug">{n.content}</div>
+                    <div className="text-text-1 text-[11px] font-medium truncate">{n.title}</div>
+                    <div className="text-text-3 text-[10px] mt-0.5 line-clamp-2 leading-snug">{n.content}</div>
                   </div>
                   <button
                     onClick={e => { e.stopPropagation(); handleDelete(n.id); }}
-                    className="flex-shrink-0 text-gray-700 hover:text-red-400 transition-colors text-[10px]"
+                    className="flex-shrink-0 text-text-3 hover:text-danger transition-colors text-[10px]"
                   >✕</button>
                 </div>
                 <div className="flex items-center flex-wrap gap-1.5 mt-2">
-                  <span className={`text-[9px] px-1.5 py-0.5 rounded-full ${SOURCE_COLORS[n.source] ?? 'bg-gray-500/20 text-gray-500'}`}>
+                  <span className={`text-[9px] px-1.5 py-0.5 rounded-full ${SOURCE_COLORS[n.source] ?? 'bg-white-6 text-text-3'}`}>
                     {SOURCE_LABELS[n.source] ?? n.source}
                   </span>
                   {n.tags.slice(0, 2).map(tag => (
-                    <span key={tag} className="text-[9px] px-1.5 py-0.5 rounded-full bg-white/10 text-[var(--text-2)]">{tag}</span>
+                    <span key={tag} className="text-[9px] px-1.5 py-0.5 rounded-full bg-white-6 text-[var(--text-2)]">{tag}</span>
                   ))}
-                  <span className="text-gray-700 text-[9px]">{formatDate(n.createdAt)}</span>
+                  <span className="text-text-3 text-[9px]">{formatDate(n.createdAt)}</span>
                 </div>
               </div>
             ))
@@ -313,16 +313,16 @@ export default function NotesPage() {
           <div className="px-4 py-3 flex-shrink-0" style={{ borderTop: '1px solid var(--border-1)', background: 'var(--bg-1)' }}>
             <div className="flex gap-3">
               <div className="text-center">
-                <div className="text-white font-bold text-sm">{notes.length}</div>
-                <div className="text-gray-600 text-[9px]">총 노트</div>
+                <div className="text-text-1 font-bold text-sm">{notes.length}</div>
+                <div className="text-text-3 text-[9px]">총 노트</div>
               </div>
               <div className="text-center">
-                <div className="text-white font-bold text-sm">{aiCount}</div>
-                <div className="text-gray-600 text-[9px]">AI 저장</div>
+                <div className="text-text-1 font-bold text-sm">{aiCount}</div>
+                <div className="text-text-3 text-[9px]">AI 저장</div>
               </div>
               <div className="text-center">
-                <div className="text-white font-bold text-sm">{manualCount}</div>
-                <div className="text-gray-600 text-[9px]">직접 작성</div>
+                <div className="text-text-1 font-bold text-sm">{manualCount}</div>
+                <div className="text-text-3 text-[9px]">직접 작성</div>
               </div>
             </div>
           </div>
@@ -337,28 +337,28 @@ export default function NotesPage() {
               {/* 제목 + 메타 */}
               <div className="flex items-start justify-between mb-5 gap-4">
                 <div className="flex-1 min-w-0">
-                  <h1 className="text-white font-semibold text-lg leading-tight">{selected.title}</h1>
+                  <h1 className="text-text-1 font-semibold text-lg leading-tight">{selected.title}</h1>
                   <div className="flex items-center flex-wrap gap-2 mt-2">
-                    <span className={`text-[9px] px-1.5 py-0.5 rounded-full ${SOURCE_COLORS[selected.source] ?? 'bg-gray-500/20 text-gray-500'}`}>
+                    <span className={`text-[9px] px-1.5 py-0.5 rounded-full ${SOURCE_COLORS[selected.source] ?? 'bg-white-6 text-text-3'}`}>
                       {SOURCE_LABELS[selected.source] ?? selected.source}
                     </span>
                     {selected.tags.map(tag => (
-                      <span key={tag} className="text-[9px] px-1.5 py-0.5 rounded-full bg-white/10 text-[var(--text-2)]">{tag}</span>
+                      <span key={tag} className="text-[9px] px-1.5 py-0.5 rounded-full bg-white-6 text-[var(--text-2)]">{tag}</span>
                     ))}
-                    <span className="text-gray-600 text-[10px]">저장: {formatDate(selected.createdAt)}</span>
+                    <span className="text-text-3 text-[10px]">저장: {formatDate(selected.createdAt)}</span>
                     {selected.updatedAt !== selected.createdAt && (
-                      <span className="text-gray-700 text-[10px]">수정: {formatDate(selected.updatedAt)}</span>
+                      <span className="text-text-3 text-[10px]">수정: {formatDate(selected.updatedAt)}</span>
                     )}
                   </div>
                 </div>
                 <button
                   onClick={() => handleDelete(selected.id)}
-                  className="flex-shrink-0 px-3 py-1.5 rounded-lg bg-red-500/20 hover:bg-red-500/30 text-red-400 text-[11px] font-medium transition-colors"
+                  className="flex-shrink-0 px-3 py-1.5 rounded-lg bg-danger-bg hover:bg-danger-border text-danger text-[11px] font-medium transition-colors"
                 >삭제</button>
               </div>
 
               {/* 본문 */}
-              <div className="rounded-xl p-5" style={{ background: 'rgba(28,28,30,0.72)', backdropFilter: 'blur(12px) saturate(160%)', WebkitBackdropFilter: 'blur(12px) saturate(160%)', border: '1px solid rgba(255,255,255,0.05)', boxShadow: '0 4px 16px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.03)' }}>
+              <div className="rounded-xl p-5" style={{ background: 'var(--bg-3)', backdropFilter: 'blur(12px) saturate(160%)', WebkitBackdropFilter: 'blur(12px) saturate(160%)', border: '1px solid var(--border-1)', boxShadow: 'none' }}>
                 <RenderMarkdown text={selected.content} />
               </div>
             </div>

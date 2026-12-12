@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { tokenRgb, withAlpha, type RGB } from '../../utils/canvasColor';
 
 // ── Wireframe Globe (canvas) ───────────────────────────────────
 
@@ -11,6 +12,10 @@ export default function WireframeGlobe({ w, h, isRecording, isSpeaking }: {
     const canvas = canvasRef.current;
     if (!canvas) return;
     const ctx = canvas.getContext('2d')!;
+    const palette = {
+      main: tokenRgb('--accent'), hi: tokenRgb('--accent-hover'),
+      rec: tokenRgb('--danger'), recHi: tokenRgb('--warn'), core: tokenRgb('--text-1'),
+    };
 
     const cx = w / 2;
     const cy = h / 2;
@@ -57,7 +62,7 @@ export default function WireframeGlobe({ w, h, isRecording, isSpeaking }: {
       brightAlpha: number,
       dimAlpha: number,
       lw: number,
-      mc: [number, number, number],
+      mc: RGB,
     ) {
       for (let s = 0; s < pts3D.length - 1; s++) {
         const [rx0, ry0, rz0] = xform(...pts3D[s]);
@@ -71,7 +76,7 @@ export default function WireframeGlobe({ w, h, isRecording, isSpeaking }: {
         ctx.beginPath();
         ctx.moveTo(px0, py0);
         ctx.lineTo(px1, py1);
-        ctx.strokeStyle = `rgba(${mc[0]},${mc[1]},${mc[2]},${alpha.toFixed(3)})`;
+        ctx.strokeStyle = withAlpha(mc, alpha);
         ctx.lineWidth = lw;
         ctx.stroke();
       }
@@ -87,17 +92,9 @@ export default function WireframeGlobe({ w, h, isRecording, isSpeaking }: {
       const pulse = 1 + (isRecording ? 0.04 : 0.018) * Math.sin(t * (isRecording ? 3.5 : 1.8));
       const r = BASE_R * pulse;
 
-      // Idle colours accent-derived (var(--accent) #5E9EFF / var(--accent-hover) #7DB1FF)
-      const mc: [number, number, number] = isRecording ? [255, 60, 40] : [94, 158, 255];
-      const gc: [number, number, number] = isRecording ? [255, 140, 80] : [125, 177, 255];
-
-      // Ambient outer glow (~50% attenuated)
-      const og = ctx.createRadialGradient(cx, cy, r * 0.5, cx, cy, r * 1.9);
-      og.addColorStop(0, `rgba(${mc[0]},${mc[1]},${mc[2]},0.045)`);
-      og.addColorStop(0.45, `rgba(${mc[0]},${mc[1]},${mc[2]},0.02)`);
-      og.addColorStop(1, 'rgba(0,0,0,0)');
-      ctx.beginPath(); ctx.arc(cx, cy, r * 1.9, 0, Math.PI * 2);
-      ctx.fillStyle = og; ctx.fill();
+      // Token colours: idle = accent / accent-hover, recording = danger / warn (flat, no ambient glow)
+      const mc = isRecording ? palette.rec : palette.main;
+      const gc = isRecording ? palette.recHi : palette.hi;
 
       // Latitude lines
       for (let i = 0; i <= LAT; i++) {
@@ -135,7 +132,7 @@ export default function WireframeGlobe({ w, h, isRecording, isSpeaking }: {
           const depth = rz / r;
           const [px, py] = proj(rx, ry);
           ctx.beginPath(); ctx.arc(px, py, 2.2, 0, Math.PI * 2);
-          ctx.fillStyle = `rgba(${gc[0]},${gc[1]},${gc[2]},${(depth * 0.88).toFixed(3)})`;
+          ctx.fillStyle = withAlpha(gc, depth * 0.88);
           ctx.fill();
         }
       }
@@ -149,19 +146,14 @@ export default function WireframeGlobe({ w, h, isRecording, isSpeaking }: {
         const [rx, ry, rz] = xform(ox, oy, oz);
         const depth = (rz / orb.orbitR + 1) / 2;
         const [px, py] = proj(rx, ry);
-        const grd = ctx.createRadialGradient(px, py, 0, px, py, orb.size * 5);
-        grd.addColorStop(0, `rgba(${gc[0]},${gc[1]},${gc[2]},${(depth * 0.85).toFixed(3)})`);
-        grd.addColorStop(1, 'rgba(0,0,0,0)');
-        ctx.beginPath(); ctx.arc(px, py, orb.size * 5, 0, Math.PI * 2);
-        ctx.fillStyle = grd; ctx.fill();
         ctx.beginPath(); ctx.arc(px, py, orb.size, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(${gc[0]},${gc[1]},${gc[2]},${depth.toFixed(3)})`;
+        ctx.fillStyle = withAlpha(gc, depth);
         ctx.fill();
       }
 
       // ── J.A.R.V.I.S. HUD overlay (screen-space, concentric holo rings) ──
-      const strokeMC = (a: number) => `rgba(${mc[0]},${mc[1]},${mc[2]},${a.toFixed(3)})`;
-      const strokeGC = (a: number) => `rgba(${gc[0]},${gc[1]},${gc[2]},${a.toFixed(3)})`;
+      const strokeMC = (a: number) => withAlpha(mc, a);
+      const strokeGC = (a: number) => withAlpha(gc, a);
       // Largest radius that still fits inside the canvas (keeps HUD from clipping)
       const lim = Math.min(cx, cy) - 4;
 
@@ -257,17 +249,9 @@ export default function WireframeGlobe({ w, h, isRecording, isSpeaking }: {
       ctx.lineWidth = 1.4;
       ctx.stroke();
 
-      // Core glow (reactor center, ~50% attenuated)
-      const cg = ctx.createRadialGradient(cx, cy, 0, cx, cy, r * 0.42);
-      cg.addColorStop(0, strokeGC(0.28 * reactorPulse));
-      cg.addColorStop(0.3, strokeGC(0.11 * reactorPulse));
-      cg.addColorStop(0.6, strokeMC(0.05));
-      cg.addColorStop(1, 'rgba(0,0,0,0)');
-      ctx.beginPath(); ctx.arc(cx, cy, r * 0.42, 0, Math.PI * 2);
-      ctx.fillStyle = cg; ctx.fill();
-      // hot center dot
+      // center dot (flat; the radial core glow was removed in token round 1)
       ctx.beginPath(); ctx.arc(cx, cy, r * 0.05 * reactorPulse + 1.5, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(255,255,255,${(0.7 * reactorPulse).toFixed(3)})`;
+      ctx.fillStyle = withAlpha(palette.core, 0.7 * reactorPulse);
       ctx.fill();
 
       rafId = requestAnimationFrame(draw);

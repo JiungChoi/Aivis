@@ -140,7 +140,7 @@ export default function GlobalChatPanel() {
           <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
             <div style={{ width: 8, height: 8, borderRadius: 'var(--r-full)', background: 'var(--ok)' }} />
             {activeSessionId && (
-              <span className="tabular" style={{ color: 'var(--text-3)', fontSize: 11, fontFamily: 'ui-monospace, monospace' }}>
+              <span className="tabular" style={{ color: 'var(--text-3)', fontSize: 11, fontFamily: 'var(--mono)' }}>
                 #{activeSessionId.slice(-6)}
               </span>
             )}
@@ -215,7 +215,7 @@ export default function GlobalChatPanel() {
                       background: 'none', border: 'none', cursor: 'pointer',
                       transition: 'background var(--dur-1) var(--ease)',
                     }}
-                    onMouseEnter={e => { (e.currentTarget as HTMLElement).style.background = 'rgba(255,255,255,0.03)'; }}
+                    onMouseEnter={e => { (e.currentTarget as HTMLElement).style.background = 'var(--white-3)'; }}
                     onMouseLeave={e => { (e.currentTarget as HTMLElement).style.background = 'none'; }}
                   >
                     <div style={{ display: 'flex', alignItems: 'center', gap: 6, overflow: 'hidden' }}>

@@ -46,7 +46,7 @@ export function AddTodoForm({
             color: 'var(--text-1)', fontSize: 14, fontWeight: 500,
             caretColor: 'var(--accent)',
           }}
-          className="placeholder-gray-700"
+          className="placeholder-text-3"
         />
       </div>
 
@@ -63,7 +63,7 @@ export function AddTodoForm({
             width: '100%', background: 'transparent', border: 'none', outline: 'none',
             color: 'var(--text-3)', fontSize: 11, caretColor: 'var(--accent)',
           }}
-          className="placeholder-gray-800"
+          className="placeholder-text-3"
         />
       </div>
 

@@ -1,0 +1,20 @@
+/* AIVIS main app tokens — only what @aivis/ui-tokens does not provide. Values reference core tokens only. */
+:root {
+  /* Schedule categories (timeline blocks + time-analysis donut). Fixed chart slots, see theme/categories.ts. */
+  --cat-meeting: var(--chart-cat-2);
+  --cat-work: var(--chart-cat-1);
+  --cat-review: var(--chart-cat-3);
+  --cat-personal: var(--chart-cat-4);
+  --cat-rest: var(--border-3);
+  --cat-other: var(--chart-neutral);
+}
+
+/* Knowledge-map branches (services/knowledgeService.ts → analytics DetailCard). One branch is shown at a time. */
+:root {
+  --branch-memory: var(--chart-seq-1);
+  --branch-tech: var(--chart-cat-3);
+  --branch-project: var(--chart-cat-2);
+  --branch-life: var(--chart-cat-4);
+  --branch-learning: var(--chart-cat-1);
+  --branch-global: var(--chart-seq-2);
+}

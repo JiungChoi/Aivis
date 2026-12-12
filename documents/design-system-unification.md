@@ -150,3 +150,67 @@
 2. 모든 앱 `lint:tokens` 0건, `index.html`에 CDN 폰트 링크 0건.
 3. 변화 0 기대 앱(Usage·Workout·Bus·Mobile·Dev-Manager) 스크린샷 diff ≤ 0.2%.
 4. 메인: 이모지 0건, tsx hex 0건, 빌드 통과. 5. CHANGELOG v1.1.0에 text-3/danger/focus-ring/kpi/hero/chart 변경 기록, 스킬 SKILL.md가 패키지를 정본으로 가리킴.
+
+## 7. 메인 앱 1라운드 결과 (2026-12-12, `feature/ui-tokens-main`)
+
+### 기준선 → 결과
+
+`node node_modules/@aivis/ui-tokens/scripts/lint-tokens.mjs src --ext .css,.tsx,.ts` (`npm run lint:tokens` 이 이제 `src` 전체 + 벤더 사본 드리프트 검사)
+
+| 규칙 | 전 | 후 |
+|---|---|---|
+| hex | 108 | 0 |
+| rgb | 151 | 0 |
+| emoji | 9 | 0 |
+| undefined | 7 | 0 |
+| glow | 4 | 0 |
+| radius | 24 | 0 |
+| **합계** | **303 (86파일)** | **0 (91파일)** |
+
+추가로 lint 가 잡지 않는 Tailwind 팔레트 클래스 126건(`text-gray-*`, `bg-emerald-*`, `text-white` 등, 9파일)도 토큰 클래스(`text-text-1/2/3`, `bg-ok-bg`, `bg-white-6`, `bg-overlay` …)로 바꿨다. `tsc --noEmit`·`npm run build` 통과. 프런트에는 기존 테스트가 없다.
+
+### 구조
+
+| 항목 | 내용 |
+|---|---|
+| import 순서(`main.tsx`) | `ui-tokens/fonts.css` → `tokens.css` → `base-layer.css`(`@import './ui-tokens/base.css' layer(aivis-base)`) → `components.css` → `app-tokens.css` → `index.css` |
+| `index.css` | 자체 `:root` 토큰 블록·중복 리셋/스크롤바/포커스/키프레임/reduced-motion 삭제. 레거시 `.ui-*` 프리미티브는 유지(값만 토큰화, 글자 크기 `--fs-*`) |
+| base 레이어 | Tailwind preflight 가 레이어 밖이라 base 의 `a:hover`(accent+밑줄)·헤딩 margin/weight 는 적용되지 않는다(기존 모습 유지). `svg{display:block}` 은 preflight 에 이미 있던 규칙 |
+| 앱 토큰(`styles/app-tokens.css`) | `--cat-meeting/work/review/personal/rest/other`(→ `--chart-cat-*`/neutral), `--branch-*` 6종(지식맵) — 값은 코어 참조만 |
+| 폰트 | CDN `<link>` 삭제. `scripts/sync-ui-tokens.mjs` 가 `fonts.css`(url → `/fonts/pretendard/…`)를 `src/styles/ui-tokens/` 로, woff2 92개+LICENSE 를 `public/fonts/pretendard/` 로 복사(`--check` 가 둘 다 검사) |
+| Tailwind | 프리셋 import 대신 `tailwind.config.js` 에 같은 이름을 var() 로 직접 노출(`font-sans/mono`, `text-hero/kpi/title/title-sm/body/body-sm/meta/caption/display`, `bg-white-3/5/6`, `bg-overlay`) — 컨테이너 node_modules 가 패키지보다 오래될 수 있어서 |
+| 타이포 | 페이지/섹션 제목(홈 인사, 뉴스, 지식연결, 모달 제목, 일정 통계 숫자) → `--fs-title-sm`, 설정 아바타 이니셜 → `--fs-kpi`. 인라인 `system-ui` 폰트 지정 11곳 삭제(Pretendard 상속), 모노 7곳 → `var(--mono)` |
+| 반경 | 인라인 숫자 24건 → 2~7 `--r-sm`, 8~10 `--r-md`, 12~16 `--r-lg`, 20+ `--r-full` |
+| 이모지 | 날씨 아이콘 7종 → 텍스트(맑음/구름/안개/비/눈/소나기/뇌우, `WeatherData.icon` → `condition`), Kang 대사 끝 🙂 삭제 |
+| holo.css | 참조 0인 키프레임 37개 삭제(HUD `holo-*`·`voice-*`, 글로우 `holo-selected-pulse`/`voice-mic-pulse` 포함). 남은 8개는 캐릭터·지식맵용 |
+| 캔버스 | `utils/canvasColor.ts`(`tokenRgb('--accent')` + `withAlpha`)로 지구본·파형 색을 토큰에서 읽음. 방사형 글로우 3종·파형 그라데이션/바닥 글로우 삭제 |
+
+### 예외(파일 allow 주석)
+
+| 파일 | 규칙 | 이유 |
+|---|---|---|
+| `components/characters/CharacterConfig.ts` | hex | 캐릭터 일러스트 팔레트. 커스텀 캐릭터와 함께 localStorage(`aivis_custom_characters`)에 저장되고 `${accentColor}55` 처럼 알파를 이어 붙여 hex 여야 함 |
+| `stores/conversationStore.ts` | emoji | `⚙️` 는 백엔드 `AgentOrchestrator` 의 도구 진행 표시 접두어(와이어 계약) 비교용 |
+| `utils/canvasColor.ts` | rgb | 캔버스 2D 는 CSS 변수를 못 읽음. 토큰 → `rgba()` 변환 단일 지점 |
+| `index.css` `select.ui-field` 화살표 | (lint 비대상) | SVG data URI 안 `%23…` 색. `--text-3` v1.1 값(#8E8E97)으로 맞춤 |
+
+### 의도된 외형 변화(다크, 1280·390 전/후 비교 — `src/frontend/.shots/{before,after}`, 비커밋)
+
+레이아웃·위계는 동일. 390 폭은 원래부터 사이드바+채팅 패널이 화면을 차지하는 비반응형 레이아웃(이번 범위 밖).
+
+1. 일정 카테고리 색: 미팅 보라 → 주황(`--chart-cat-2`), 작업 파랑·코드리뷰 초록·개인 호박은 차트 슬롯 값으로 미세 조정, 휴식·기타 회색. 타임라인 블록과 시간 분석 도넛에 적용.
+2. 시간 분석·노트 패널(홈): 남색 계열 배경(#0d1829/#0a1422) → 중립 카드(`--bg-2`/`--bg-sunken`).
+3. 메타 텍스트가 밝아짐: `--text-3` #6B6B74 → #8E8E97, Tailwind `text-gray-600/700/800`·iOS 라벨 알파(0.2~0.45) → `--text-3`. 노트 타임스탬프·삭제 버튼·플레이스홀더 등.
+4. `--danger` #E5646E → #EE7680, 키보드 포커스 링 accent 35% → accent 실색(2px).
+5. 뉴스 태그 칩: 보라/로즈 → accent/중립, 그 외 상태색 토큰. 옵시디언 모달 저장 버튼 초록 → accent(1색 원칙), 연결 테스트 버튼 → secondary, 토글 on 초록 → accent.
+6. 카드 그림자 삭제(뉴스 카드·노트 상세), 모달/팝오버 그림자는 `--shadow-modal`/`--shadow-overlay`. 모달 반경 16 → 12, 카테고리 칩 20 → full.
+7. 오른쪽 지구본(HoloJarvis): 외곽·코어·궤도 입자 방사형 글로우 없음(선·점만), 음성 파형 막대는 그라데이션 없이 단색. AIVIS 말풍선은 남색+글로우 → `--bg-3`+accent 보더.
+8. 모노 폰트: 일부 화면(설정 엔드포인트·볼트 경로)이 Courier 계열로 보이던 것 → `ui-monospace/SF Mono`.
+9. 날씨: 아이콘 이모지 → 텍스트 상태("구름 3°C 서울").
+
+### 미완(2라운드)
+
+- 레거시 `.ui-*` 프리미티브(`index.css`)를 지우고 패키지 `components.css` 로 일원화(select 화살표가 `.ui-select` 래퍼 방식이라 마크업 변경 필요, textarea min-height 88 등 차이).
+- 인라인 숫자 `fontSize`(9~15px 다수)의 전면 타이포 토큰화. 이번엔 제목·KPI 만.
+- lint 비대상 장식: 지식맵(`AnalyticsPage.tsx`) SVG `filter`/blur 15곳, 캐릭터 구슬(`FloatingCharacter.tsx`) SVG radialGradient·blur 헤일로 — 일러스트로 보고 유지.
+- 백엔드가 보내는 `⚙️ … 실행 중` 표시 문자열(`AgentOrchestrator.cs`)은 UI 에 이모지로 보임 — 백엔드 과제.

@@ -148,9 +148,9 @@ export default function HomePage() {
         }}>
         <div>
           <div style={{
-            fontWeight: 600,
-            fontSize: 16,
-            letterSpacing: '-0.01em',
+            fontWeight: 'var(--fw-title-sm)',
+            fontSize: 'var(--fs-title-sm)',
+            letterSpacing: 'var(--ls-heading)',
             lineHeight: 1.2,
             color: 'var(--text-1)',
           }}>{user ? `${user.name} 님, ${greeting()}` : greeting()}</div>
@@ -165,7 +165,7 @@ export default function HomePage() {
             onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.color = 'var(--text-1)'; }}
             onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.color = 'var(--text-3)'; }}
           >
-            {weather ? `${weather.icon} ${weather.temperature}°C  ${weather.city}` : '날씨 로딩 중...'}
+            {weather ? `${weather.condition} ${weather.temperature}°C  ${weather.city}` : '날씨 로딩 중...'}
             <span className="text-[10px] ml-0.5" style={{ color: 'var(--text-3)' }}>▾</span>
           </button>
 
@@ -208,7 +208,7 @@ export default function HomePage() {
                         color: c.key === selectedCityKey ? 'var(--accent)' : 'var(--text-2)',
                         background: c.key === selectedCityKey ? 'var(--accent-bg)' : 'transparent',
                       }}
-                      onMouseEnter={(e) => { if (c.key !== selectedCityKey) (e.currentTarget as HTMLElement).style.background = 'rgba(255,255,255,0.03)'; }}
+                      onMouseEnter={(e) => { if (c.key !== selectedCityKey) (e.currentTarget as HTMLElement).style.background = 'var(--white-3)'; }}
                       onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.background = c.key === selectedCityKey ? 'var(--accent-bg)' : 'transparent'; }}
                     >
                       <span className="text-xs">{c.name}</span>

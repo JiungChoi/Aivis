@@ -3,7 +3,7 @@ import {
   useCustomCharacters, addCustomCharacter, removeCustomCharacter,
   MAX_CUSTOM,
 } from '../../stores/characterStore';
-import { AIVIS_CHARACTER, DEFAULT_CHARACTERS, COLOR_PRESETS } from '../../components/characters/CharacterConfig';
+import { AIVIS_CHARACTER, DEFAULT_CHARACTERS, COLOR_PRESETS, CHARACTER_SKIN } from '../../components/characters/CharacterConfig';
 import { CharacterPreview } from '../../components/characters/FloatingCharacter';
 import { Input } from '../../components/ui/Input';
 import { Button } from '../../components/ui/Button';
@@ -154,7 +154,7 @@ export function CharacterSection() {
                   gender={newCharGender}
                   primaryColor={COLOR_PRESETS[newCharColorIdx].primary}
                   hairColor={COLOR_PRESETS[newCharColorIdx].hair}
-                  skinColor="#fde8c8"
+                  skinColor={CHARACTER_SKIN}
                   glowColor={COLOR_PRESETS[newCharColorIdx].glow}
                   uid={`settings-preview-${newCharGender}-${newCharColorIdx}`}
                   scale={0.75}

@@ -21,12 +21,12 @@ export function InlineText({ text, variant = 'default' }: { text: string; varian
         if (part.startsWith('`') && part.endsWith('`') && part.length > 2)
           return (
             <code key={i} style={compact ? {
-              background: 'rgba(0,0,0,0.35)', borderRadius: 'var(--r-sm)',
+              background: 'var(--bg-sunken)', borderRadius: 'var(--r-sm)',
               padding: '1px 4px', fontSize: '0.88em',
-              fontFamily: 'ui-monospace, monospace', color: 'var(--accent)',
+              fontFamily: 'var(--mono)', color: 'var(--accent)',
             } : {
               background: 'var(--bg-sunken)', border: '1px solid var(--border-2)', borderRadius: 'var(--r-sm)',
-              padding: '1px 5px', fontSize: '0.9em', color: 'var(--accent)', fontFamily: 'ui-monospace, monospace',
+              padding: '1px 5px', fontSize: '0.9em', color: 'var(--accent)', fontFamily: 'var(--mono)',
             }}>{part.slice(1, -1)}</code>
           );
         if (part.startsWith('*') && part.endsWith('*') && part.length > 2)
@@ -56,13 +56,13 @@ export function RenderMarkdown({ text, variant = 'default' }: { text: string; va
       }
       nodes.push(
         <pre key={nodes.length} style={compact ? {
-          background: 'rgba(0,0,0,0.35)', borderRadius: 'var(--r-sm)', padding: '8px 10px',
+          background: 'var(--bg-sunken)', borderRadius: 'var(--r-sm)', padding: '8px 10px',
           fontSize: 11, color: 'var(--accent)', overflowX: 'auto',
-          fontFamily: 'ui-monospace, monospace', lineHeight: 1.55, margin: '3px 0',
+          fontFamily: 'var(--mono)', lineHeight: 1.55, margin: '3px 0',
         } : {
           background: 'var(--bg-sunken)', border: '1px solid var(--border-2)', borderRadius: 'var(--r-md)',
           padding: '10px 12px', fontSize: 11, color: 'var(--accent)', overflowX: 'auto',
-          fontFamily: 'ui-monospace, monospace', lineHeight: 1.6, margin: '4px 0',
+          fontFamily: 'var(--mono)', lineHeight: 1.6, margin: '4px 0',
         }}>
           <code>{codeLines.join('\n')}</code>
         </pre>,

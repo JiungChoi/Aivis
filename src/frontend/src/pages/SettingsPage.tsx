@@ -70,7 +70,7 @@ function Toggle({ value, onChange }: { value: boolean; onChange: (v: boolean) =>
       aria-checked={value}
       style={{
         position: 'relative', width: 44, height: 26, borderRadius: 'var(--r-full)',
-        background: value ? 'var(--accent)' : 'rgba(255,255,255,0.14)',
+        background: value ? 'var(--accent)' : 'var(--border-2)',
         border: 'none', cursor: 'pointer', padding: 0,
         transition: 'background var(--dur-2) var(--ease)',
         flexShrink: 0,
@@ -80,9 +80,8 @@ function Toggle({ value, onChange }: { value: boolean; onChange: (v: boolean) =>
         position: 'absolute',
         top: 2, left: value ? 20 : 2,
         width: 22, height: 22, borderRadius: 'var(--r-full)',
-        background: '#fff',
-        boxShadow: '0 1px 2px rgba(0,0,0,0.4)',
-        transition: 'left var(--dur-2) var(--ease)',
+        background: 'var(--text-1)',
+                transition: 'left var(--dur-2) var(--ease)',
         display: 'block',
       }} />
     </button>
@@ -214,7 +213,7 @@ export default function SettingsPage() {
               background: 'var(--bg-3)',
               border: '1px solid var(--border-2)',
               display: 'flex', alignItems: 'center', justifyContent: 'center',
-              fontSize: 22, fontWeight: 600, color: 'var(--accent)',
+              fontSize: 'var(--fs-kpi)', fontWeight: 'var(--fw-kpi)', color: 'var(--accent)',
             }}>
               {profileName ? profileName.charAt(0).toUpperCase() : '?'}
             </div>
@@ -274,7 +273,7 @@ export default function SettingsPage() {
             </div>
           </SettingRow>
           <SettingRow label="API 엔드포인트" description="Ollama 서버 주소">
-            <span style={{ color: 'var(--text-3)', fontSize: 11, fontFamily: 'ui-monospace, monospace' }}>http://host:11434</span>
+            <span style={{ color: 'var(--text-3)', fontSize: 11, fontFamily: 'var(--mono)' }}>http://host:11434</span>
           </SettingRow>
         </SettingSection>
 
@@ -292,7 +291,7 @@ export default function SettingsPage() {
                 onChange={e => setVaultInput(e.target.value)}
                 placeholder="/path/to/your/vault"
                 className="flex-1"
-                style={{ fontFamily: 'ui-monospace, monospace', fontSize: 13 }}
+                style={{ fontFamily: 'var(--mono)', fontSize: 13 }}
               />
               <Button variant="primary" size="md" onClick={handleSaveObsidian} disabled={saving}>
                 {saving ? '저장 중...' : '저장'}
@@ -332,7 +331,7 @@ export default function SettingsPage() {
             <span style={{ color: 'var(--text-3)', fontSize: 11 }}>Docker / Local</span>
           </SettingRow>
           <SettingRow label="백엔드">
-            <span style={{ color: 'var(--text-3)', fontSize: 11, fontFamily: 'ui-monospace, monospace' }}>{API_BASE.replace(/^https?:\/\//, '')}</span>
+            <span style={{ color: 'var(--text-3)', fontSize: 11, fontFamily: 'var(--mono)' }}>{API_BASE.replace(/^https?:\/\//, '')}</span>
           </SettingRow>
         </SettingSection>
       </div>
